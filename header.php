@@ -19,8 +19,8 @@
 	<div class="container topbar__inner">
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" data-kuaieat-link>
 			<span class="brand__tape" aria-hidden="true"></span>
-			<span class="brand__cn">快吃</span>
-			<span class="brand__en">kuaieat</span>
+			<span class="brand__cn">摸鱼小窝</span>
+			<span class="brand__en">moyu.eat</span>
 		</a>
 		<nav class="topnav" aria-label="主导航">
 			<?php

@@ -1,6 +1,14 @@
 (() => {
   'use strict';
 
+  const tiltResolutionThreshold = 1920;
+  const updateCardMotion = () => {
+    const estimatedPhysicalEdge = Math.max(window.screen.width, window.screen.height) * window.devicePixelRatio;
+    document.documentElement.classList.toggle('resolution-tilt', estimatedPhysicalEdge > tiltResolutionThreshold);
+  };
+  updateCardMotion();
+  window.addEventListener('resize', updateCardMotion, { passive: true });
+
   const view = () => document.querySelector('#main[data-kuaieat-view]');
   const navStatus = document.querySelector('[data-kuaieat-nav-status]');
   const dialog = document.querySelector('[data-kuaieat-editor]');

@@ -1,6 +1,6 @@
 <?php
 /**
- * 快吃 kuaieat 主题入口
+ * moyu.eat 饮食图鉴主题入口
  *
  * @package kuaieat
  */
