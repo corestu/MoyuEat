@@ -11,7 +11,6 @@
 }
 .btn-doodle:hover {
   background: var(--color-ink); color: var(--color-cream);
-  transform: translate(-1px, -4px);
   box-shadow: 6px 6px 0 var(--color-marker-teal);
 }
 .resolution-tilt .btn-doodle:hover { transform: translate(-1px, -4px) rotate(1deg); }
@@ -66,7 +65,6 @@
 }
 .tag:hover {
   background: var(--color-marker-yellow);
-  transform: translate(-1px, -1px);
   box-shadow: 2px 2px 0 var(--color-ink);
 }
 .resolution-tilt .tag:hover { transform: translate(-1px, -1px) rotate(var(--tag-tilt, -2deg)); }
@@ -80,7 +78,7 @@
   font: 600 15px/1.35 var(--font-display); text-decoration: none; cursor: pointer;
   transition: transform .15s linear, box-shadow .15s linear, background-color .15s linear, color .15s linear;
 }
-.tab:hover { background: var(--color-marker-yellow); transform: translateY(-2px); box-shadow: 3px 3px 0 var(--color-ink); }
+.tab:hover { background: var(--color-marker-yellow); box-shadow: 3px 3px 0 var(--color-ink); }
 .resolution-tilt .tab:hover { transform: translateY(-2px) rotate(1deg); }
 .tab:active { transform: translate(2px, 2px); box-shadow: none; }
 .tab.is-on {
@@ -114,7 +112,7 @@
   transform: rotate(3deg);
   transition: transform .15s linear, box-shadow .15s linear;
 }
-.polaroid:hover { transform: translateY(-4px) rotate(3deg); box-shadow: 8px 8px 0 var(--color-marker-red); }
+.polaroid:hover { box-shadow: 8px 8px 0 var(--color-marker-red); }
 .resolution-tilt .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
 .polaroid__img {
   display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden;
@@ -135,15 +133,10 @@
   transition: top .15s linear, box-shadow .15s linear;
 }
 .resolution-tilt .note-card { transition: transform .15s linear, box-shadow .15s linear; }
-.note-card:hover {
+.note-card:not(.note-card--static):hover {
   top: -4px;
   z-index: 1;
   box-shadow: 8px 8px 0 var(--color-marker-red);
-}
-.note-card--static:hover {
-  top: 0;
-  box-shadow: 5px 5px 0 var(--color-marker-yellow);
-  transform: rotate(var(--tilt, 0deg));
 }
 .resolution-tilt .note-card:not(.note-card--static):hover {
   top: 0;
@@ -169,7 +162,6 @@ a.kind:hover { box-shadow: 2px 2px 0 var(--color-ink); }
   transition: transform .15s linear;
 }
 .resolution-tilt .note-card:not(.note-card--static):hover .card-title__text { transform: skewX(0deg); }
-.note-card--static:hover .card-title__text { transform: skewX(-3deg); }
 .card-title--sub { font-size: var(--text-subheading); font-weight: 600; line-height: 1.3; margin-bottom: 12px; }
 .card-place { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; font: 600 15px/1.45 var(--font-body); opacity: .86; }
 .icon-pin { width: 18px; height: 18px; flex: none; display: block; }
@@ -190,6 +182,8 @@ a.kind:hover { box-shadow: 2px 2px 0 var(--color-ink); }
   margin-top: 20px; padding-top: 16px;
   border-top: 2px dashed rgba(44, 44, 44, .24);
 }
+.card-foot .stamp { transition: box-shadow .15s linear; }
+.card-foot .stamp:hover { box-shadow: 3px 3px 0 var(--color-ink); }
 .card-actions { display: flex; gap: 16px; }
 .link-btn {
   display: inline-block; padding: 2px 2px 1px; background: none; color: var(--color-ink);
@@ -197,7 +191,8 @@ a.kind:hover { box-shadow: 2px 2px 0 var(--color-ink); }
   font: 600 14px/1.3 var(--font-body); text-decoration: none; cursor: pointer;
   transition: background-color .15s linear, transform .15s linear;
 }
-.link-btn:hover { background: var(--color-marker-yellow); transform: translateY(-1px); }
+.link-btn:hover { background: var(--color-marker-yellow); }
+.resolution-tilt .link-btn:hover { transform: translateY(-1px); }
 .link-btn--danger:hover { background: rgba(255, 107, 107, .45); }
 
 .prose { font: 400 16px/1.75 var(--font-body); opacity: .92; }
@@ -229,7 +224,6 @@ a.kind:hover { box-shadow: 2px 2px 0 var(--color-ink); }
 .tags--cloud > li:nth-child(3n+1) .tag { --tag-tilt: -2deg; transform: rotate(var(--tag-tilt)); }
 .tags--cloud > li:nth-child(3n+2) .tag { --tag-tilt: 1.5deg; transform: rotate(var(--tag-tilt)); background: rgba(255, 217, 61, .5); }
 .tags--cloud > li:nth-child(3n) .tag { --tag-tilt: -1deg; transform: rotate(var(--tag-tilt)); background: rgba(78, 205, 196, .35); }
-.tags--cloud li .tag:hover { transform: translate(-1px, -2px) rotate(var(--tag-tilt, 0deg)); }
 .resolution-tilt .tags--cloud li .tag:hover { transform: translate(-1px, -2px) rotate(-2deg); }
 
 @media (max-width: 680px) {

@@ -24,7 +24,7 @@ body.admin-bar .topbar { top: var(--wp-admin--admin-bar--height, 32px); }
   padding: 4px 0; border-bottom: 2px dashed transparent;
   transition: border-color .15s linear, transform .15s linear;
 }
-.topnav a:hover { border-bottom-color: var(--color-marker-red); transform: translateY(-2px); }
+.topnav a:hover { border-bottom-color: var(--color-marker-red); }
 .resolution-tilt .topnav a:hover { transform: translateY(-2px) rotate(-1deg); }
 .topnav .current-menu-item > a, .topnav .current_page_item > a, .topnav a[aria-current] { border-bottom-color: var(--color-marker-red); }
 .topbar .btn-doodle { margin-left: auto; }
@@ -75,16 +75,15 @@ body.admin-bar .topbar { top: var(--wp-admin--admin-bar--height, 32px); }
   font: 600 15px/1.35 var(--font-display); text-decoration: none;
   transition: transform .15s linear, box-shadow .15s linear, background-color .15s linear, color .15s linear;
 }
-.pager .page-numbers:hover { background: var(--color-marker-yellow); transform: translateY(-2px); box-shadow: 3px 3px 0 var(--color-ink); }
-.resolution-tilt .pager .page-numbers:hover { transform: translateY(-2px) rotate(1deg); }
+.pager .page-numbers:hover { background: var(--color-marker-yellow); box-shadow: 3px 3px 0 var(--color-ink); }
+.resolution-tilt .pager .page-numbers:not(.dots):hover { transform: translateY(-2px) rotate(1deg); }
 .pager .page-numbers.current {
   background: var(--color-ink); color: var(--color-cream);
   transform: translateY(-2px);
   box-shadow: 3px 3px 0 var(--color-marker-teal);
 }
 .resolution-tilt .pager .page-numbers.current:hover { transform: translateY(-2px) rotate(-1.5deg); }
-.pager .dots { border-color: transparent; background: none; }
-.pager .dots:hover { border-color: transparent; background: none; transform: none; box-shadow: none; }
+.pager .dots, .pager .dots:hover { border-color: transparent; background: none; box-shadow: none; }
 
 .archive-head { padding-top: 48px; }
 .archive-title {

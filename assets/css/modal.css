@@ -13,6 +13,7 @@
 .stamp-picker__item .stamp { opacity: .55; transition: opacity .15s linear, transform .15s linear, box-shadow .15s linear; }
 .stamp-picker__item:hover .stamp { opacity: .85; }
 .stamp-picker__item input:checked + .stamp { opacity: 1; transform: rotate(-4deg) translateY(-2px); box-shadow: 2px 2px 0 var(--color-ink); }
+.stamp-picker__item:hover input + .stamp { box-shadow: 3px 3px 0 var(--color-ink); }
 .stamp-picker__item input:focus-visible + .stamp { outline: 3px dashed var(--color-marker-teal); outline-offset: 3px; }
 .stamp--none { background: var(--color-cream); }
 
