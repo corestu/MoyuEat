@@ -7,7 +7,7 @@
 | 路径 | 用途 |
 | --- | --- |
 | 根目录模板、`template-parts/` | 页面入口与可复用组件 |
-| `inc/` | 内容类型、查询、元数据、编辑接口与资源加载 |
+| `inc/` | 内容类型、查询、SEO、编辑接口与资源加载 |
 | `assets/css/` | 变量、基础样式、组件、布局、弹窗表单与后台样式 |
 | `assets/js/` | `app.js` 管浏览和弹窗加载，`publish.js` 管提交与删除，`photos.js` 管图片 |
 | `style/sample.html` | 可离线查看的样板 |
@@ -24,3 +24,8 @@
 - 筛选、分页和详情支持无刷新切换。同步更新标题、地址和焦点，前进后退恢复滚动位置。失败时正常打开目标页面。
 - 先显示弹窗加载状态，再请求表单和编辑资源。失败时提供重试和后台入口，关闭后归还焦点。
 - 保留原生链接与表单，使用 `role="status"` 播报加载状态。尊重系统的减少动态效果设置。
+
+## SEO
+
+- `inc/seo.php` 补充图鉴归档规范链接、页面摘要、分享标签和记录页的 `BlogPosting`。站点名称和标语来自 WordPress 设置，站点地图沿用 WordPress 的 `/wp-sitemap.xml`。
+- 检测到 Yoast、Rank Math、All in One SEO、SEOPress 或 The SEO Framework 时，主题将元数据交给插件。其他插件可以通过 `kuaieat_seo_enabled` 过滤器关闭主题的默认输出。

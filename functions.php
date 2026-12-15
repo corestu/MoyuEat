@@ -19,5 +19,6 @@ require_once KUAIEAT_DIR . '/inc/setup.php';
 require_once KUAIEAT_DIR . '/inc/post-types.php';
 require_once KUAIEAT_DIR . '/inc/meta.php';
 require_once KUAIEAT_DIR . '/inc/template-tags.php';
+require_once KUAIEAT_DIR . '/inc/seo.php';
 require_once KUAIEAT_DIR . '/inc/front-actions.php';
 require_once KUAIEAT_DIR . '/inc/enqueue.php';

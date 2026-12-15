@@ -18,14 +18,10 @@ if ( is_category() ) {
 	$eyebrow = '按标签看';
 	$title   = '#' . single_tag_title( '', false );
 } elseif ( is_post_type_archive( 'kuaieat_record' ) ) {
-	$eyebrow = '';
-	$title   = '全部记录';
-	$filter  = get_query_var( 'food_category' );
-	$active  = is_scalar( $filter ) ? absint( $filter ) : 0;
-	if ( $active ) {
-		$category = get_term( $active, 'category' );
-		$title    = $category instanceof WP_Term ? $category->name : $title;
-	}
+	$eyebrow  = '';
+	$category = kuaieat_archive_category();
+	$title    = $category ? $category->name : '全部记录';
+	$active   = $category ? (int) $category->term_id : 0;
 }
 
 get_template_part(

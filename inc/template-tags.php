@@ -16,6 +16,16 @@ function kuaieat_category_url( $term_id = 0 ) {
 	return $term_id ? add_query_arg( 'food_category', (int) $term_id, $url ) : $url;
 }
 
+function kuaieat_archive_category() {
+	$id = get_query_var( 'food_category' );
+	if ( ! is_scalar( $id ) || ! absint( $id ) ) {
+		return null;
+	}
+
+	$term = get_term( absint( $id ), 'category' );
+	return $term instanceof WP_Term ? $term : null;
+}
+
 function kuaieat_tag_link( $term_id, $record_only = true ) {
 	$link = get_tag_link( (int) $term_id );
 	if ( is_wp_error( $link ) || ! $link ) {
@@ -89,9 +99,9 @@ function kuaieat_excerpt( $post_id, $chars = 90 ) {
 	return wp_html_excerpt( $text, $chars, '…' );
 }
 
-function kuaieat_photo_image( $url, $class, $eager = false ) {
+function kuaieat_photo_image( $url, $class, $alt, $eager = false ) {
 	?>
-	<img class="<?php echo esc_attr( $class ); ?>" src="<?php echo esc_url( $url ); ?>" alt="" width="360" height="360" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
+	<img class="<?php echo esc_attr( $class ); ?>" src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" width="360" height="360" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
 	<?php
 }
 
@@ -101,13 +111,14 @@ function kuaieat_render_photos( $post_id, $urls, $cover = false, $eager = false 
 	}
 
 	$count = count( $urls );
+	$title = wp_strip_all_tags( get_the_title( $post_id ) );
 	if ( $cover || 1 === $count ) {
 		$href = $cover ? get_permalink( $post_id ) : $urls[0];
 		?>
 		<figure class="polaroid">
 			<span class="tape tape--polaroid" aria-hidden="true"></span>
 			<a class="polaroid__img" href="<?php echo esc_url( $href ); ?>"<?php if ( $cover ) : ?> data-kuaieat-link<?php else : ?> target="_blank" rel="noopener"<?php endif; ?> aria-label="<?php echo esc_attr( $cover ? get_the_title( $post_id ) . '，' . $count . ' 张照片' : '查看原图（新窗口）' ); ?>">
-				<?php kuaieat_photo_image( $urls[0], 'polaroid__photo', $eager ); ?>
+				<?php kuaieat_photo_image( $urls[0], 'polaroid__photo', $title . ( $cover ? '的封面照片' : '的照片' ), $eager ); ?>
 			</a>
 			<?php if ( $cover && $count > 1 ) : ?>
 				<figcaption><?php echo esc_html( $count . ' 张照片' ); ?></figcaption>
@@ -120,7 +131,7 @@ function kuaieat_render_photos( $post_id, $urls, $cover = false, $eager = false 
 	<div class="photo-grid" role="group" aria-label="<?php echo esc_attr( $count . ' 张照片' ); ?>">
 		<?php foreach ( $urls as $index => $url ) : ?>
 			<a class="tile" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( '查看第 ' . ( $index + 1 ) . ' 张原图（新窗口）' ); ?>">
-				<?php kuaieat_photo_image( $url, 'tile__img', $eager && 0 === $index ); ?>
+				<?php kuaieat_photo_image( $url, 'tile__img', $title . '的第 ' . ( $index + 1 ) . ' 张照片', $eager && 0 === $index ); ?>
 			</a>
 		<?php endforeach; ?>
 	</div>

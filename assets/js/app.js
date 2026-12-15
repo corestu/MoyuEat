@@ -114,10 +114,10 @@
       document.body.className = next.body.className;
       if (dialog) dialog.dataset.nonce = nextEditor.dataset.nonce;
       document.querySelector('.topbar .topnav').replaceWith(topnav);
-      const canonical = document.querySelector('link[rel="canonical"]');
-      const nextCanonical = next.querySelector('link[rel="canonical"]');
-      canonical?.remove();
-      if (nextCanonical) document.head.append(nextCanonical);
+      const pageMetadata = 'link[rel="canonical"], meta[name="description"], meta[name="robots"], ' +
+        'meta[property^="og:"], meta[property^="article:"], meta[name^="twitter:"], script[type="application/ld+json"]';
+      document.head.querySelectorAll(pageMetadata).forEach((element) => element.remove());
+      document.head.append(...next.head.querySelectorAll(pageMetadata));
       const adminMenu = document.querySelector('#wp-admin-bar-root-default');
       const editItem = next.querySelector('#wp-admin-bar-edit');
       if (adminMenu) {
