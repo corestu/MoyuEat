@@ -6,7 +6,7 @@
 <footer class="footer">
 	<div class="container footer__inner">
 		<p class="footer__brand"><span class="footer__brand-name">摸鱼小窝</span><span class="footer__domain">moyu.eat</span></p>
-		<p class="footer__copyright">© <?php echo esc_html( wp_date( 'Y' ) ); ?> <a class="link-btn" href="https://moyu.plus/" rel="author">摸鱼大王</a> 版权所有</p>
+		<p class="footer__copyright">© <?php echo esc_html( wp_date( 'Y' ) ); ?> <a class="link-btn" href="https://moyu.plus/" target="_blank" rel="author noopener">摸鱼大王</a> 版权所有</p>
 	</div>
 </footer>
 <p class="nav-status" role="status" data-kuaieat-nav-status></p>

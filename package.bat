@@ -1,6 +1,6 @@
 @echo off
-rem Package WordPress theme into a zip with a kuaieat/ root folder (Windows).
-rem Usage: package.bat                  -> dist\kuaieat-<version>.zip
+rem Package WordPress theme into a zip with a MoyuEat/ root folder (Windows).
+rem Usage: package.bat                  -> dist\MoyuEat-<version>.zip
 rem        package.bat D:\out.zip       -> custom output path
 rem        package.bat -o D:\out.zip    -> custom output path
 setlocal
@@ -20,7 +20,7 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $themeDir = (Resolve-Path -LiteralPath $env:PKG_DIR).Path.TrimEnd('\', '/')
-$slug = Split-Path -Leaf $themeDir
+$slug = 'MoyuEat'
 $stylePath = Join-Path $themeDir 'style.css'
 if (-not (Test-Path -LiteralPath $stylePath -PathType Leaf)) {
     Write-Host "错误: $themeDir 下找不到 style.css，请把 package.bat 放在主题根目录" -ForegroundColor Red

@@ -2,6 +2,7 @@
 /**
  * @package kuaieat
  */
+$can_publish = current_user_can( 'publish_posts' );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -35,8 +36,8 @@
 			);
 			?>
 		</nav>
-		<?php if ( current_user_can( 'publish_posts' ) ) : ?>
-			<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>" data-publish-open>
+		<?php if ( $can_publish || ! is_user_logged_in() ) : ?>
+			<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>"<?php if ( $can_publish ) : ?> data-publish-open<?php else : ?> target="_blank" rel="noopener"<?php endif; ?>>
 				<svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
 				记一笔
 			</a>
