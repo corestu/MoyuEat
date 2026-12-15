@@ -1,0 +1,43 @@
+<?php
+/**
+ * @package kuaieat
+ */
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_template_directory_uri() . '/assets/img/favicon.svg' ); ?>">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<?php get_template_part( 'template-parts/sprite' ); ?>
+<a class="screen-reader-text" href="#main">跳到内容</a>
+<header class="topbar">
+	<div class="container topbar__inner">
+		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<span class="brand__tape" aria-hidden="true"></span>
+			<span class="brand__cn">快吃</span>
+			<span class="brand__en">kuaieat</span>
+		</a>
+		<nav class="topnav" aria-label="主导航">
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'menu_class'     => 'topnav__list',
+					'depth'          => 1,
+					'fallback_cb'    => 'kuaieat_nav_fallback',
+				)
+			);
+			?>
+		</nav>
+		<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>">
+			<svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+			记一笔
+		</a>
+	</div>
+</header>

@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>快吃 kuaieat · 手绘涂鸦风样板页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-ink: #2c2c2c;
+  --color-cream: #fffef5;
+  --color-marker-red: #ff6b6b;
+  --color-marker-teal: #4ecdc4;
+  --color-marker-yellow: #ffd93d;
+  --color-olive: #a98d16;
+
+  --font-display: 'Baloo 2', 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --text-display: 44px;
+  --leading-display: 1.1;
+  --text-heading: 32px;
+  --leading-heading: 1.15;
+  --text-subheading: 24px;
+  --leading-subheading: 1.25;
+  --text-body-lg: 18px;
+  --leading-body-lg: 1.6;
+  --text-body: 16px;
+  --leading-body: 1.65;
+  --text-label: 14px;
+  --leading-label: 1.35;
+
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+
+  --page-max-width: 1080px;
+  --section-gap: 96px;
+  --card-padding: 32px;
+  --element-gap: 24px;
+
+  --radius-card: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font: 400 var(--text-body)/var(--leading-body) var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-marker-yellow); color: var(--color-ink); }
+:focus-visible { outline: 3px dashed var(--color-marker-teal); outline-offset: 3px; }
+
+.container { width: min(var(--page-max-width), 100% - 48px); margin-inline: auto; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+section[id] { scroll-margin-top: 92px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-cream);
+  border-bottom: 2px dashed var(--color-ink);
+}
+.topbar__inner { display: flex; align-items: center; gap: 28px; padding: 14px 0; }
+.brand {
+  position: relative; display: inline-flex; align-items: baseline; gap: 8px;
+  text-decoration: none; color: var(--color-ink); flex: none;
+}
+.brand__tape {
+  position: absolute; top: -10px; left: -10px; width: 40px; height: 14px;
+  background: rgba(255, 217, 61, .85); transform: rotate(-8deg);
+  clip-path: polygon(3px 0, 0 3px, 3px 6px, 0 9px, 3px 12px, 0 14px, 3px 14px, calc(100% - 3px) 14px, 100% 12px, calc(100% - 3px) 9px, 100% 6px, calc(100% - 3px) 3px, 100% 0);
+}
+.brand__cn { font: 800 26px/1 var(--font-display); letter-spacing: .04em; transform: skewX(-3deg); display: inline-block; }
+.brand__en { font: 600 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.topnav { display: flex; gap: 22px; margin-left: 8px; }
+.topnav a {
+  color: var(--color-ink); text-decoration: none;
+  font: 600 15px/1.4 var(--font-body);
+  padding: 4px 0; border-bottom: 2px dashed transparent;
+  transition: border-color .15s linear, transform .15s linear;
+}
+.topnav a:hover { border-bottom-color: var(--color-marker-red); transform: translateY(-2px) rotate(-1deg); }
+.topbar .btn-doodle { margin-left: auto; }
+
+.btn-doodle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px;
+  background: var(--color-cream); color: var(--color-ink);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  font: 800 18px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--color-marker-red);
+  cursor: pointer; white-space: nowrap;
+  transition: transform .15s linear, box-shadow .15s linear, background-color .15s linear, color .15s linear;
+}
+.btn-doodle:hover, .btn-doodle.is-hover {
+  background: var(--color-ink); color: var(--color-cream);
+  transform: translate(-1px, -4px) rotate(1deg);
+  box-shadow: 6px 6px 0 var(--color-marker-teal);
+}
+.btn-doodle:active, .btn-doodle.is-active {
+  transform: translate(3px, 3px) scale(.98) rotate(0deg);
+  box-shadow: none;
+}
+.btn-doodle.is-focus { outline: 3px dashed var(--color-marker-teal); outline-offset: 3px; }
+.btn-doodle--sm { padding: 10px 18px; font-size: 14px; box-shadow: 3px 3px 0 var(--color-marker-red); }
+.btn-doodle--sm:hover, .btn-doodle--sm.is-hover { box-shadow: 5px 5px 0 var(--color-marker-teal); }
+.btn-doodle--soft { box-shadow: 3px 3px 0 var(--color-marker-yellow); font-weight: 600; letter-spacing: .08em; }
+.btn-doodle--soft:hover { box-shadow: 5px 5px 0 var(--color-marker-teal); }
+.btn-icon { width: 16px; height: 16px; flex: none; transition: transform .15s linear; }
+.btn-doodle:hover .btn-icon { transform: rotate(90deg); }
+
+.tape {
+  position: absolute; width: 96px; height: 24px;
+  background: rgba(255, 217, 61, .8);
+  transform: rotate(-4deg);
+  clip-path: polygon(4px 0, 0 4px, 4px 8px, 0 12px, 4px 16px, 0 20px, 4px 24px, calc(100% - 4px) 24px, 100% 20px, calc(100% - 4px) 16px, 100% 12px, calc(100% - 4px) 8px, 100% 4px, calc(100% - 4px) 0);
+  pointer-events: none; z-index: 2;
+}
+.tape--tr { top: -13px; right: 28px; transform: rotate(3deg); }
+.tape--tl { top: -13px; left: 28px; transform: rotate(-4deg); }
+.tape--hero { top: -12px; left: 50%; margin-left: -42px; width: 84px; transform: rotate(-3deg); }
+.tape--polaroid { top: -12px; left: 50%; margin-left: -40px; width: 80px; height: 20px; transform: rotate(-3deg); }
+.tape--sample { position: static; display: inline-block; }
+
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 56px; align-items: center;
+  padding-top: 60px;
+}
+.eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 14px;
+  font: 600 13px/1.35 var(--font-display); letter-spacing: .12em; text-transform: uppercase;
+}
+.eyebrow__num {
+  display: inline-grid; place-items: center; min-width: 28px; padding: 3px 7px;
+  background: var(--color-ink); color: var(--color-cream);
+  font: 600 12px/1.2 var(--font-display); letter-spacing: .08em;
+  border-radius: var(--radius-card); transform: rotate(-2deg);
+}
+.hero__title {
+  margin: 0 0 22px;
+  font: 800 clamp(32px, 5.4vw, 44px)/1.2 var(--font-display);
+  letter-spacing: .02em;
+  transform: skewX(-3deg); transform-origin: left bottom;
+}
+.hero__lead {
+  margin: 0; max-width: 560px;
+  font: 600 var(--text-body-lg)/1.6 var(--font-body); opacity: .88;
+}
+.hero__lead strong { font-weight: 700; }
+.hero__facts {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px;
+  padding: 0; margin: 26px 0 0;
+}
+.hero__facts li {
+  position: relative; padding-left: 18px;
+  font: 600 14px/1.5 var(--font-body); opacity: .78;
+}
+.hero__facts li::before {
+  content: ""; position: absolute; left: 0; top: 6px;
+  width: 11px; height: 8px; background: var(--color-marker-yellow);
+  transform: rotate(-6deg);
+}
+.hero__note {
+  position: relative; margin: 12px 4px 0 0;
+  padding: 28px 24px 20px;
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  box-shadow: 6px 6px 0 var(--color-marker-yellow);
+  transform: rotate(3deg);
+  transition: transform .15s linear, box-shadow .15s linear;
+}
+.hero__note:hover { transform: rotate(1deg) translateY(-4px); box-shadow: 8px 8px 0 var(--color-marker-red); }
+.hero__note-label { margin: 0; font: 600 12px/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
+.hero__note-text {
+  margin: 8px 0 16px;
+  font: 800 26px/1.35 var(--font-display); letter-spacing: .02em;
+}
+.hero__note-sign { margin: 0; text-align: right; font: 600 14px/1.4 var(--font-body); opacity: .7; }
+
+.section { margin-top: var(--section-gap); }
+.section__title {
+  display: inline-block; margin: 0 0 14px;
+  font: 800 var(--text-heading)/var(--leading-heading) var(--font-display);
+  transform: skewX(-3deg); transform-origin: left bottom;
+}
+.section__intro { margin: 0 0 40px; max-width: 640px; font-size: 16px; line-height: 1.65; opacity: .8; }
+
+.swatches {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px;
+  margin-bottom: 48px; padding-top: 6px;
+}
+.swatch__chip {
+  display: block; height: 72px; margin-bottom: 14px;
+  background: var(--sw); border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  box-shadow: 4px 4px 0 var(--sw-shadow);
+  transform: rotate(var(--tilt));
+}
+.swatch__name { display: block; font: 600 16px/1.3 var(--font-display); }
+.swatch__hex { display: block; margin-top: 2px; font: 600 13px/1.4 var(--font-body); letter-spacing: .06em; opacity: .6; }
+
+.type-list { list-style: none; padding: 0; margin: 0; }
+.type-list li {
+  display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: baseline;
+  padding: 16px 0; border-top: 2px dashed rgba(44, 44, 44, .22);
+}
+.type-list li:last-child { border-bottom: 2px dashed rgba(44, 44, 44, .22); }
+.type-list__label { font: 600 13px/1.5 var(--font-body); letter-spacing: .12em; text-transform: uppercase; opacity: .58; }
+.t-display { font: 800 44px/1.1 var(--font-display); letter-spacing: .02em; }
+.t-heading { font: 800 32px/1.2 var(--font-display); }
+.t-sub { font: 600 24px/1.25 var(--font-display); }
+.t-body-lg { font: 600 18px/1.6 var(--font-body); }
+.t-body { font: 400 16px/1.65 var(--font-body); }
+.t-label { font: 600 14px/1.35 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.panel {
+  min-width: 0; padding: 28px 32px 32px;
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--color-marker-yellow);
+}
+.panel--wide { grid-column: 1 / -1; }
+.panel__title { margin: 0 0 4px; font: 600 20px/1.3 var(--font-display); letter-spacing: .02em; }
+.panel__hint { margin: 0 0 24px; font: 400 13px/1.6 var(--font-body); opacity: .62; }
+.panel__body { min-width: 0; }
+
+.state-row { display: flex; flex-wrap: wrap; gap: 22px 24px; align-items: flex-end; }
+.state-row--mt { margin-top: 26px; }
+.state { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.state__cap { font: 600 12px/1.4 var(--font-body); opacity: .58; letter-spacing: .02em; }
+
+.mini-label {
+  margin: 0 0 12px;
+  font: 600 13px/1.35 var(--font-display); letter-spacing: .12em; text-transform: uppercase; opacity: .58;
+}
+.mini-label + * { margin-bottom: 26px; }
+.mini-label + *:last-child { margin-bottom: 0; }
+
+.composer { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.composer--mt { margin-top: 14px; }
+.field {
+  flex: 1 1 200px; min-width: 0;
+  padding: 12px 16px;
+  background: var(--color-cream); color: var(--color-ink);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  font: 400 16px/1.5 var(--font-body);
+  transition: border-color .2s linear, box-shadow .2s linear;
+}
+.field::placeholder { color: rgba(44, 44, 44, .3); }
+.field:focus, .field.is-focus {
+  outline: none;
+  border-color: var(--color-marker-red);
+  box-shadow: 2px 2px 0 var(--color-marker-yellow);
+}
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px;
+  background: var(--color-cream); color: var(--color-ink);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  font: 600 14px/1.35 var(--font-body); letter-spacing: .02em; white-space: nowrap;
+  transition: transform .15s linear, box-shadow .15s linear, background-color .15s linear;
+}
+.tag:hover:not(.tag--hit) {
+  background: var(--color-marker-yellow);
+  transform: translate(-1px, -1px) rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+.tag--hit { background: var(--color-marker-yellow); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.tab {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 6px 14px;
+  background: var(--color-cream); color: var(--color-ink);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  font: 600 15px/1.35 var(--font-display); cursor: pointer;
+  transition: transform .15s linear, box-shadow .15s linear, background-color .15s linear, color .15s linear;
+}
+.tab i { font: 600 12px/1 var(--font-body); font-style: normal; opacity: .65; }
+.tab:hover { background: var(--color-marker-yellow); transform: translateY(-2px) rotate(1deg); box-shadow: 3px 3px 0 var(--color-ink); }
+.tab:active { transform: translate(2px, 2px); box-shadow: none; }
+.tab.is-on {
+  background: var(--color-ink); color: var(--color-cream);
+  transform: translateY(-2px) rotate(-1.5deg);
+  box-shadow: 3px 3px 0 var(--color-marker-teal);
+}
+
+.stamps { display: flex; flex-wrap: wrap; gap: 14px 16px; }
+.stamp {
+  display: inline-block; padding: 4px 10px;
+  background: var(--stamp-bg, var(--color-cream)); color: var(--stamp-fg, var(--color-ink));
+  border: 2px dashed var(--stamp-bd, var(--color-ink)); border-radius: var(--radius-card);
+  font: 600 14px/1.35 var(--font-display); letter-spacing: .12em;
+  transform: rotate(-4deg);
+}
+.stamp--red { --stamp-bg: #ff6b6b; }
+.stamp--teal { --stamp-bg: #4ecdc4; }
+.stamp--olive { --stamp-bg: #a98d16; --stamp-fg: #fffef5; }
+.stamp--ink { --stamp-bg: #2c2c2c; --stamp-fg: #fffef5; --stamp-bd: #2c2c2c; }
+
+.spec-text { margin: 0 0 16px; font-size: 17px; line-height: 1.8; }
+.spec-text:last-child { margin-bottom: 0; }
+.hl { background: var(--color-marker-yellow); padding: 1px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+.scribble { position: relative; display: inline-block; }
+.scribble__line {
+  position: absolute; left: -3%; width: 106%; bottom: -9px; height: 11px;
+  overflow: visible; pointer-events: none;
+}
+.scribble__line path { fill: none; stroke-width: 3; stroke-linecap: round; }
+
+.circled { position: relative; display: inline-block; padding: 0 8px; white-space: nowrap; }
+.circled__ring {
+  position: absolute; left: -9%; top: -16%; width: 118%; height: 134%;
+  overflow: visible; transform: rotate(-6deg); pointer-events: none;
+}
+.circled__ring path { fill: none; stroke: var(--color-marker-red); stroke-width: 3; stroke-linecap: round; }
+
+.deco-row { display: flex; flex-wrap: wrap; align-items: center; gap: 36px 44px; }
+.polaroid {
+  flex: none; width: 200px; margin: 14px 10px 8px 6px;
+  padding: 12px 12px 14px;
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--color-marker-yellow);
+  transform: rotate(3deg);
+  transition: transform .15s linear, box-shadow .15s linear;
+}
+.polaroid:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 8px 8px 0 var(--color-marker-red); }
+.polaroid__img {
+  display: grid; place-items: center; aspect-ratio: 1 / 1;
+  background: rgba(255, 217, 61, .34);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+}
+.polaroid figcaption { margin-top: 12px; text-align: center; font: 600 15px/1.35 var(--font-display); }
+.deco-list { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.deco-item { display: flex; align-items: flex-start; gap: 18px; }
+.deco-sample {
+  flex: none; width: 96px; height: 44px; display: grid; place-items: center;
+  border: 2px dashed rgba(44, 44, 44, .28); border-radius: var(--radius-card);
+}
+.deco-item b { display: block; margin-bottom: 2px; font: 600 16px/1.4 var(--font-display); letter-spacing: .02em; }
+.deco-item p { margin: 0; font: 400 14px/1.6 var(--font-body); opacity: .74; }
+.tack { width: 26px; height: 26px; display: block; }
+.clip { width: 19px; height: 34px; display: block; }
+
+.feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; padding-top: 10px; }
+.note-card {
+  position: relative; min-width: 0;
+  padding: var(--card-padding);
+  background: var(--color-cream);
+  border: 3px dashed var(--color-ink); border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--color-marker-yellow);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .15s linear, box-shadow .15s linear;
+}
+.note-card:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 8px 8px 0 var(--color-marker-red);
+}
+.card-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.meal {
+  display: inline-block; padding: 2px 10px;
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  font: 600 13px/1.35 var(--font-display); letter-spacing: .12em;
+  transform: rotate(-2deg);
+}
+.meal--breakfast { background: rgba(78, 205, 196, .55); }
+.meal--lunch { background: rgba(255, 217, 61, .75); }
+.meal--dinner { background: rgba(255, 107, 107, .5); }
+.card-time { font: 600 14px/1.4 var(--font-body); letter-spacing: .02em; opacity: .68; }
+.card-title {
+  margin: 0 0 18px;
+  font: 800 var(--text-heading)/1.22 var(--font-display);
+}
+.card-title__text {
+  display: inline-block; transform: skewX(-3deg); transform-origin: 0 100%;
+  transition: transform .15s linear;
+}
+.note-card:hover .card-title__text { transform: skewX(0deg); }
+.card-title--sub { font-size: var(--text-subheading); font-weight: 600; line-height: 1.3; margin-bottom: 12px; }
+.card-place { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; font: 600 15px/1.45 var(--font-body); opacity: .86; }
+.icon-pin { width: 18px; height: 18px; flex: none; display: block; }
+.card-tags { margin-bottom: 14px; }
+.card-text { margin: 0; font: 400 16px/1.65 var(--font-body); opacity: .92; }
+.food-doodle { width: 66%; height: auto; aspect-ratio: 1 / 1; display: block; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.tile {
+  display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden;
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+}
+.tile--yellow { background: rgba(255, 217, 61, .36); }
+.tile--teal { background: rgba(78, 205, 196, .32); }
+.tile--red { background: rgba(255, 107, 107, .28); }
+.tile--olive { background: rgba(169, 141, 22, .14); }
+
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 20px; padding-top: 16px;
+  border-top: 2px dashed rgba(44, 44, 44, .24);
+}
+.card-actions { display: flex; gap: 16px; }
+.link-btn {
+  padding: 2px 2px 1px; background: none; color: var(--color-ink);
+  border: 0; border-bottom: 2px dashed currentColor;
+  font: 600 14px/1.3 var(--font-body); cursor: pointer;
+  transition: background-color .15s linear, transform .15s linear;
+}
+.link-btn:hover { background: var(--color-marker-yellow); transform: translateY(-1px); }
+.feed__note {
+  margin: 44px 0 0; max-width: 740px; padding-left: 18px;
+  border-left: 3px dashed var(--color-marker-yellow);
+  font: 400 15px/1.7 var(--font-body); opacity: .74;
+}
+
+.layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 36px; align-items: start; }
+.wire-cap { margin: 0 0 10px 4px; font: 600 13px/1.4 var(--font-body); letter-spacing: .04em; opacity: .6; }
+.wire {
+  padding: 14px;
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink); border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--color-marker-yellow);
+  font: 600 13px/1.4 var(--font-body);
+}
+.wire__top, .wire__composer, .wire__card, .wire__widget {
+  border: 2px dashed rgba(44, 44, 44, .55); border-radius: var(--radius-card); background: var(--color-cream);
+}
+.wire__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin-bottom: 10px; }
+.wire__logo { font: 800 16px/1.2 var(--font-display); letter-spacing: .02em; }
+.wire__nav { font: 600 12px/1.4 var(--font-body); opacity: .6; }
+.wire__btn {
+  display: inline-block; padding: 2px 10px;
+  background: var(--color-ink); color: var(--color-cream);
+  border-radius: var(--radius-card);
+  font: 600 13px/1.4 var(--font-display); letter-spacing: .06em;
+  transform: rotate(-1.5deg); white-space: nowrap;
+}
+.wire__btn--sm { padding: 1px 8px; font-size: 12px; }
+.wire__composer {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; margin-bottom: 12px; transform: rotate(-.6deg);
+}
+.wire__ph { font: 400 13px/1.4 var(--font-body); opacity: .5; }
+.wire__body { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; }
+.wire__main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.wire__side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.wire__card { padding: 10px 12px; }
+.wire__card.is-tilt-l { transform: rotate(-.7deg); }
+.wire__card.is-tilt-r { transform: rotate(.7deg); }
+.wire__widget { padding: 10px 12px; }
+.wire__widget.is-tilt-r { transform: rotate(.6deg); }
+.wire b { display: block; font: 600 14px/1.4 var(--font-display); letter-spacing: .02em; }
+.wire i { display: block; margin-top: 2px; font: 400 12px/1.5 var(--font-body); font-style: normal; opacity: .6; }
+.wire__thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.wire__thumbs u {
+  display: block; height: 20px; text-decoration: none;
+  border: 1.5px dashed rgba(44, 44, 44, .5); border-radius: var(--radius-card);
+  background: rgba(255, 217, 61, .4);
+}
+.wire__thumbs u:nth-child(3n+2) { background: rgba(78, 205, 196, .38); }
+.wire__thumbs u:nth-child(3n) { background: rgba(255, 107, 107, .34); }
+.wire__thumbs--9 u { height: 13px; }
+.wire--mobile { padding: 10px; }
+.wire--mobile .wire__top { padding: 6px 8px; margin-bottom: 8px; }
+.wire--mobile .wire__composer { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; margin-bottom: 10px; transform: none; }
+.wire--mobile .wire__card { padding: 8px 10px; margin-bottom: 8px; }
+.wire--mobile .wire__widget { padding: 8px 10px; }
+.wire--mobile .wire__thumbs u { height: 15px; }
+.wire--mobile .wire__thumbs--9 u { height: 10px; }
+.wire--mobile b { font-size: 13px; }
+.wire--mobile i { font-size: 11px; }
+
+.layout-notes {
+  list-style: none; padding: 0; margin: 48px 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px;
+}
+.layout-notes li {
+  position: relative; padding: 14px 0 14px 26px;
+  border-top: 2px dashed rgba(44, 44, 44, .22);
+  font: 400 15px/1.65 var(--font-body); opacity: .86;
+}
+.layout-notes li::before {
+  content: ""; position: absolute; left: 2px; top: 21px;
+  width: 11px; height: 9px; background: var(--color-marker-yellow);
+  transform: rotate(-6deg);
+}
+.layout-notes b { font-weight: 700; }
+
+.widgets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; margin-top: 56px; padding-top: 10px; }
+.widget { padding: 28px 28px 30px; }
+.widget__clip { position: absolute; top: -17px; right: 26px; width: 18px; height: 34px; display: block; transform: rotate(12deg); }
+.stat-big {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
+  margin: 4px 0 18px;
+  font: 800 var(--text-display)/1.1 var(--font-display); letter-spacing: .02em;
+}
+.stat-big__pre { font: 600 20px/1.2 var(--font-display); }
+.stat-list, .place-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.stat-list li, .place-list li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 2px dashed rgba(44, 44, 44, .22);
+  font: 600 16px/1.5 var(--font-body);
+}
+.stat-list li:last-child, .place-list li:last-child { border-bottom: 0; }
+.stat-list__val { font: 600 13px/1.4 var(--font-body); opacity: .62; white-space: nowrap; }
+.place-list__name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.place-list__count { font: 600 14px/1.4 var(--font-body); opacity: .62; white-space: nowrap; }
+.stat-foot { margin: 0; font: 400 13px/1.55 var(--font-body); opacity: .58; }
+
+.tags--cloud { gap: 10px 8px; margin-bottom: 18px; }
+.tag--xl { font-size: 18px; padding: 4px 12px; }
+.tag--lg { font-size: 16px; }
+.tag--md { font-size: 14px; }
+.tag--sm { font-size: 12px; padding: 2px 9px; }
+.tags--cloud .tag:nth-child(3n+1) { transform: rotate(-2deg); }
+.tags--cloud .tag:nth-child(3n+2) { transform: rotate(1.5deg); background: rgba(255, 217, 61, .5); }
+.tags--cloud .tag:nth-child(3n) { transform: rotate(-1deg); background: rgba(78, 205, 196, .35); }
+.tags--cloud .tag:hover { transform: translate(-1px, -2px) rotate(-2deg); }
+
+.footer { margin-top: var(--section-gap); border-top: 2px dashed var(--color-ink); }
+.footer__inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; padding: 30px 0 48px; }
+.footer__brand { margin: 0; font: 800 22px/1.2 var(--font-display); letter-spacing: .02em; transform: skewX(-3deg); }
+.footer__brand span { margin-left: 6px; font: 600 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.footer__note { margin: 0; font: 400 13px/1.6 var(--font-body); opacity: .6; }
+
+@media (max-width: 960px) {
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feed, .widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 44px; }
+  .hero__note { width: 224px; justify-self: start; margin-left: 6px; }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .layout-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .wire--mobile { max-width: 200px; }
+}
+@media (max-width: 760px) {
+  .topnav { display: none; }
+  .topbar__inner { padding: 12px 0; }
+}
+@media (max-width: 680px) {
+  :root { --section-gap: 64px; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
+  .type-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; }
+  .t-display { font-size: 36px; }
+  .feed, .widgets { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .note-card { padding: 26px 24px 24px; }
+  .panel { padding: 24px 20px 26px; }
+  .layout-notes { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  .section__intro { margin-bottom: 30px; }
+  .deco-row { gap: 28px; }
+  .wire__body { grid-template-columns: minmax(0, 1fr); }
+  .footer__inner { padding: 26px 0 40px; }
+}
+@media (max-width: 420px) {
+  .feed .card-title { font-size: 28px; }
+  .btn-doodle { padding: 11px 18px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="d-noodle" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 15 q3 -4 0 -8" stroke="#2c2c2c" stroke-width="2" opacity=".45"/>
+    <path d="M40 17 q3 -4 0 -8" stroke="#2c2c2c" stroke-width="2" opacity=".45"/>
+    <path d="M14 32 h36 c0 12 -7 20 -18 20 s-18 -8 -18 -20z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M11 32 h42" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M20 30 c2 -5 5 -5 6 0 s4 5 6 0 s5 -5 6 0 s4 5 6 0" stroke="#2c2c2c" stroke-width="5"/>
+    <path d="M20 30 c2 -5 5 -5 6 0 s4 5 6 0 s5 -5 6 0 s4 5 6 0" stroke="#ffd93d" stroke-width="2.6"/>
+    <path d="M45 9 L35 27 M52 12 L41 28" stroke="#2c2c2c" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="d-egg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 34 c-6 -7 -3 -17 6 -18 c2 -8 13 -10 18 -4 c8 -4 17 2 16 11 c6 4 4 13 -3 16 c-2 7 -13 9 -19 4 c-8 5 -17 1 -18 -9z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <circle cx="33" cy="33" r="9" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2.8"/>
+    <circle cx="30" cy="30" r="1.6" fill="#fffef5"/>
+  </symbol>
+  <symbol id="d-dumpling" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 41 C 8 25 21 16 32 16 s24 9 24 25 c-8 6 -40 6 -48 0z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M16 33 l4 6 M22 25 l3 7 M29 19 l2 8 M35 19 l-2 8 M42 25 l-3 7 M48 33 l-4 6" stroke="#2c2c2c" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="d-rice" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 36 c0 -12 7 -19 16 -19 s16 7 16 19z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M25 28 l2 -3 M31 24 l2 -3 M38 27 l2 -3 M34 32 l2 -3 M28 34 l2 -2" stroke="#2c2c2c" stroke-width="2" opacity=".6"/>
+    <path d="M11 36 h42 c0 13 -8 19 -21 19 s-21 -6 -21 -19z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M9 36 h46" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M24 47 c3 3 13 3 16 0" stroke="#4ecdc4" stroke-width="3"/>
+  </symbol>
+  <symbol id="d-tea" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 22 L43 7" stroke="#2c2c2c" stroke-width="5.5"/>
+    <path d="M36 22 L43 7" stroke="#ff6b6b" stroke-width="2.6"/>
+    <path d="M20 22 h24 l-3.5 31 q-.5 5 -6 5 h-5 q-5.5 0 -6 -5z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M17 22 h30" stroke="#2c2c2c" stroke-width="3.2"/>
+    <rect x="26" y="32" width="12" height="8" rx="2" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2.2"/>
+    <circle cx="27" cy="49" r="2.4" fill="#2c2c2c"/>
+    <circle cx="34" cy="51" r="2.4" fill="#2c2c2c"/>
+    <circle cx="39" cy="46" r="2.4" fill="#2c2c2c"/>
+    <circle cx="31" cy="45" r="2.4" fill="#2c2c2c"/>
+  </symbol>
+  <symbol id="d-chili" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15 C 30 17 47 25 51 44 C 44 41 30 35 20 26 C 16 22 15 17 18 15z" fill="#ff6b6b" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M18 15 c-3 -2 -5 -5 -6 -9" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M25 23 c8 4 14 9 19 15" stroke="#fffef5" stroke-width="2.4" opacity=".8"/>
+  </symbol>
+  <symbol id="d-fish" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 32 C 18 18 38 16 48 28 L57 21 V43 L48 36 C 38 48 18 46 10 32z" fill="#4ecdc4" stroke="#2c2c2c" stroke-width="2.8"/>
+    <circle cx="20" cy="30" r="2.4" fill="#2c2c2c"/>
+    <path d="M31 24 c4 4 4 12 0 16 M38 25 c3 4 3 10 0 14" stroke="#2c2c2c" stroke-width="2" opacity=".55"/>
+  </symbol>
+  <symbol id="d-cake" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 32 v12 c0 4 9 7 20 7 s20 -3 20 -7 v-12" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M12 38 c0 4 9 7 20 7 s20 -3 20 -7" stroke="#ff6b6b" stroke-width="3"/>
+    <ellipse cx="32" cy="31" rx="20" ry="7" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M32 22 v-3" stroke="#2c2c2c" stroke-width="2.6"/>
+    <circle cx="32" cy="15" r="4" fill="#ff6b6b" stroke="#2c2c2c" stroke-width="2.4"/>
+  </symbol>
+  <symbol id="d-toast" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 28 c-4 -9 3 -16 19 -16 s23 7 19 16 c-2 4 -2 6 -2 10 v8 c0 4 -2 6 -6 6 H21 c-4 0 -6 -2 -6 -6 v-8 c0 -4 0 -6 -2 -10z" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2.8"/>
+    <rect x="21" y="27" width="22" height="19" rx="4" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.2"/>
+    <path d="M27 34 c3 -2 7 -2 10 0" stroke="#a98d16" stroke-width="2.4"/>
+  </symbol>
+  <symbol id="d-coffee" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 14 q3 -4 0 -8 M35 16 q3 -4 0 -8" stroke="#2c2c2c" stroke-width="2" opacity=".45"/>
+    <path d="M13 24 h31 v19 c0 7 -6 12 -13 12 h-5 c-7 0 -13 -5 -13 -12z" fill="#fffef5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M44 29 h4 c6 0 6 10 0 10 h-4" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M18 32 q4 -3 8 0 t8 0 t8 0" stroke="#4ecdc4" stroke-width="2.8"/>
+  </symbol>
+  <symbol id="d-veg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 56 V35" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M32 38 C 19 38 11 29 13 16 C 26 14 34 25 32 38z" fill="#4ecdc4" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M32 38 C 45 38 53 29 51 16 C 38 14 30 25 32 38z" fill="#4ecdc4" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M32 36 C 25 27 27 12 32 7 C 37 12 39 27 32 36z" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2.8"/>
+  </symbol>
+  <symbol id="d-orange" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="37" r="18" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M32 19 c4 -6 11 -7 14 -4 c-3 5 -8 7 -14 4z" fill="#4ecdc4" stroke="#2c2c2c" stroke-width="2.4"/>
+    <path d="M32 19 v-5" stroke="#2c2c2c" stroke-width="2.8"/>
+    <path d="M23 34 l1.5 1.5 M31 29 l1.5 1.5 M39 35 l1.5 1.5 M35 43 l1.5 1.5 M25 43 l1.5 1.5 M42 28 l1.5 1.5" stroke="#a98d16" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21 c4 -5 7 -8.5 7 -12.5 A7 7 0 1 0 5 8.5 C5 12.5 8 16 12 21z" fill="#ff6b6b" stroke="#2c2c2c" stroke-width="2"/>
+    <circle cx="12" cy="8.6" r="2.4" fill="#fffef5" stroke="#2c2c2c" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-tack" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 14 v8" stroke="#2c2c2c" stroke-width="2.4"/>
+    <circle cx="12" cy="8" r="6" fill="#ffd93d" stroke="#2c2c2c" stroke-width="2"/>
+    <circle cx="10" cy="6" r="1.6" fill="#fffef5"/>
+  </symbol>
+  <symbol id="i-clip" viewBox="0 0 24 42" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 10 v20 a3.5 3.5 0 0 0 7 0 V8 a5.5 5.5 0 0 0 -11 0 v22 a7.5 7.5 0 0 0 15 0 V12" stroke="#2c2c2c" stroke-width="2.4"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="#top">
+      <span class="brand__tape" aria-hidden="true"></span>
+      <span class="brand__cn">快吃</span>
+      <span class="brand__en">kuaieat</span>
+    </a>
+    <nav class="topnav" aria-label="预览导航">
+      <a href="#tokens">颜色与字</a>
+      <a href="#atoms">基础组件</a>
+      <a href="#records">记录卡</a>
+      <a href="#layout">页面布局</a>
+    </nav>
+    <button class="btn-doodle btn-doodle--sm" type="button">
+      <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      记一笔
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero container">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="eyebrow__num">00</span>STYLE PREVIEW · 手绘涂鸦风</p>
+      <h1 class="hero__title">把吃过的，<span class="scribble">随手记下来<svg class="scribble__line" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 8 1 14 7 T 26 7 T 38 7 T 50 7 T 62 7 T 74 7 T 86 7 T 98 7 T 110 7 T 118 7" stroke="#4ecdc4" vector-effect="non-scaling-stroke"/></svg></span></h1>
+      <p class="hero__lead">快吃 kuaieat 是一本贴满便签的个人饮食手账：记下<strong>吃了什么</strong>、<strong>在哪儿吃的</strong>、<strong>当时怎么想</strong>。不是探店，也不是减肥计划。</p>
+      <ul class="hero__facts">
+        <li>记录：名称 · 地点 · 多标签 · 随记</li>
+        <li>图片：0–9 张九宫格，文字优先</li>
+        <li>载体：WordPress 主题 · 时间线首页</li>
+      </ul>
+    </div>
+    <aside class="hero__note" aria-label="便签示例">
+      <span class="tape tape--hero" aria-hidden="true"></span>
+      <p class="hero__note-label">TODAY</p>
+      <p class="hero__note-text">今天也<br>好好吃饭了。</p>
+      <p class="hero__note-sign">— 快吃</p>
+    </aside>
+  </section>
+
+  <section class="section container" id="tokens">
+    <header class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">01</span>TOKENS</p>
+      <h2 class="section__title">颜色与字</h2>
+      <p class="section__intro">奶白纸底、墨黑虚线、三种马克笔色做阴影与强调。中文标题落到系统黑体加粗，西文与数字用 Baloo 2；正文 Nunito，全程不用等宽、不用渐变、不用灰影。</p>
+    </header>
+
+    <div class="swatches">
+      <div class="swatch" style="--sw:#2c2c2c; --sw-shadow:#ffd93d; --tilt:-1.5deg">
+        <span class="swatch__chip" aria-hidden="true"></span>
+        <span class="swatch__name">墨黑 Ink</span>
+        <span class="swatch__hex">#2c2c2c</span>
+      </div>
+      <div class="swatch" style="--sw:#fffef5; --sw-shadow:#2c2c2c; --tilt:1deg">
+        <span class="swatch__chip" aria-hidden="true"></span>
+        <span class="swatch__name">奶白 Cream</span>
+        <span class="swatch__hex">#fffef5</span>
+      </div>
+      <div class="swatch" style="--sw:#ff6b6b; --sw-shadow:#2c2c2c; --tilt:-1deg">
+        <span class="swatch__chip" aria-hidden="true"></span>
+        <span class="swatch__name">标记红</span>
+        <span class="swatch__hex">#ff6b6b</span>
+      </div>
+      <div class="swatch" style="--sw:#4ecdc4; --sw-shadow:#2c2c2c; --tilt:1.4deg">
+        <span class="swatch__chip" aria-hidden="true"></span>
+        <span class="swatch__name">标记青</span>
+        <span class="swatch__hex">#4ecdc4</span>
+      </div>
+      <div class="swatch" style="--sw:#ffd93d; --sw-shadow:#2c2c2c; --tilt:-1.2deg">
+        <span class="swatch__chip" aria-hidden="true"></span>
+        <span class="swatch__name">标记黄</span>
+        <span class="swatch__hex">#ffd93d</span>
+      </div>
+      <div class="swatch" style="--sw:#a98d16; --sw-shadow:#ffd93d; --tilt:1.2deg">
+        <span class="swatch__chip" aria-hidden="true"></span>
+        <span class="swatch__name">橄榄</span>
+        <span class="swatch__hex">#a98d16</span>
+      </div>
+    </div>
+
+    <ul class="type-list">
+      <li>
+        <span class="type-list__label">Display · 44 / 800 · 0.02em</span>
+        <span class="t-display">今天吃了什么？</span>
+      </li>
+      <li>
+        <span class="type-list__label">Heading · 32 / 800</span>
+        <span class="t-heading">红烧牛肉面，汤都喝完了</span>
+      </li>
+      <li>
+        <span class="type-list__label">Subheading · 24 / 600</span>
+        <span class="t-sub">常去的地方</span>
+      </li>
+      <li>
+        <span class="type-list__label">Body-lg · 18 / 600</span>
+        <span class="t-body-lg">牛肉给得实在，汤头偏甜一点。</span>
+      </li>
+      <li>
+        <span class="type-list__label">Body · 16 / 400</span>
+        <span class="t-body">下次想让老板少放面、多放青菜，再加个卤蛋。</span>
+      </li>
+      <li>
+        <span class="type-list__label">Label · 14 / 600 · 0.12em</span>
+        <span class="t-label">Lunch · 12:40 · 公司楼下</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section container" id="atoms">
+    <header class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">02</span>ATOMS</p>
+      <h2 class="section__title">基础组件</h2>
+      <p class="section__intro">按钮、输入、标签、印章和装饰件。动效统一 150ms linear（输入框聚焦 200ms），键盘焦点保留青色虚线框。</p>
+    </header>
+
+    <div class="panels">
+
+      <div class="panel">
+        <h3 class="panel__title">Doodle Button · 涂鸦按钮</h3>
+        <p class="panel__hint">18px / 800 · 大写 0.12em · 虚线 2px · 阴影 4px 4px 0 标记红 · hover 反色 + 阴影换标记青</p>
+        <div class="panel__body">
+          <div class="state-row">
+            <div class="state">
+              <button class="btn-doodle" type="button">
+                <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                记一笔
+              </button>
+              <span class="state__cap">默认</span>
+            </div>
+            <div class="state">
+              <button class="btn-doodle is-hover" type="button">
+                <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                记一笔
+              </button>
+              <span class="state__cap">hover · 反色 + 青影</span>
+            </div>
+            <div class="state">
+              <button class="btn-doodle is-active" type="button">
+                <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                记一笔
+              </button>
+              <span class="state__cap">按下 · 位移 3px，阴影消失</span>
+            </div>
+          </div>
+          <div class="state-row state-row--mt">
+            <div class="state">
+              <button class="btn-doodle btn-doodle--sm" type="button">记下</button>
+              <span class="state__cap">小号 14px</span>
+            </div>
+            <div class="state">
+              <button class="btn-doodle btn-doodle--sm btn-doodle--soft" type="button">改一下</button>
+              <span class="state__cap">次级 · 黄影</span>
+            </div>
+            <div class="state">
+              <button class="btn-doodle is-focus" type="button">记一笔</button>
+              <span class="state__cap">键盘焦点 · 青虚线框</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel__title">Scribble Input · 随手记一笔</h3>
+        <p class="panel__hint">奶白底 · 虚线 2px · padding 12px 16px · 占位符墨黑 30% · 聚焦描边转标记红 + 2px 2px 0 黄</p>
+        <div class="panel__body">
+          <div class="composer">
+            <input class="field" type="text" placeholder="比如：楼下牛肉面，加了个蛋…" aria-label="今天吃了什么（默认状态示例）">
+            <button class="btn-doodle btn-doodle--sm" type="button">记下</button>
+          </div>
+          <p class="state__cap" style="margin: 10px 0 0;">默认：只露一个输入框，完整字段进编辑页再填</p>
+          <div class="composer composer--mt">
+            <input class="field is-focus" type="text" value="巷口的糖油粑粑" aria-label="今天吃了什么（聚焦状态示例）">
+            <button class="btn-doodle btn-doodle--sm is-hover" type="button">记下</button>
+          </div>
+          <p class="state__cap" style="margin: 10px 0 0;">聚焦：红虚线 + 黄硬影，盒子尺寸不变</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel__title">Tag &amp; Tab · 标签与筛选</h3>
+        <p class="panel__hint">一条记录可挂多个标签；餐次筛选默认选中「全部」，选中项反色并带青影</p>
+        <div class="panel__body">
+          <p class="mini-label">Tags · 多标签</p>
+          <ul class="tags">
+            <li class="tag">#面食</li>
+            <li class="tag">#热乎</li>
+            <li class="tag tag--hit">#外卖</li>
+            <li class="tag">#微辣</li>
+            <li class="tag">#翻车</li>
+          </ul>
+          <p class="mini-label">Filter · 餐次筛选</p>
+          <div class="tabs" role="group" aria-label="按餐次筛选">
+            <button class="tab is-on" type="button">全部 <i>41</i></button>
+            <button class="tab" type="button">早餐</button>
+            <button class="tab" type="button">午餐</button>
+            <button class="tab" type="button">晚餐</button>
+            <button class="tab" type="button">加餐</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel__title">Stamp &amp; Mark · 印章与标记</h3>
+        <p class="panel__hint">每顿只盖一枚印章；高亮像马克笔涂过，下划线像随手一划；圈注全页只留给侧栏的数字</p>
+        <div class="panel__body">
+          <p class="mini-label">Stamp · 味觉印章</p>
+          <div class="stamps">
+            <span class="stamp stamp--red">吃爽了</span>
+            <span class="stamp stamp--teal">还行</span>
+            <span class="stamp stamp--olive">清淡</span>
+            <span class="stamp stamp--ink">踩雷了</span>
+          </div>
+          <p class="mini-label">Mark · 文字强调</p>
+          <p class="spec-text">蛋煎得<span class="hl">有点老</span>，吐司倒是刚刚好。</p>
+          <p class="spec-text">想再吃一次<span class="scribble">巷口的糖油粑粑<svg class="scribble__line" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 8 1 14 7 T 26 7 T 38 7 T 50 7 T 62 7 T 74 7 T 86 7 T 98 7 T 110 7 T 118 7" stroke="#ff6b6b" vector-effect="non-scaling-stroke"/></svg></span></p>
+        </div>
+      </div>
+
+      <div class="panel panel--wide">
+        <h3 class="panel__title">Tape / Pin / Paperclip / Polaroid · 装饰件</h3>
+        <p class="panel__hint">实物感装饰是这套风格区别于铅笔手绘的关键：胶带压角、图钉钉边、照片带白边，只放角落，不挡文字</p>
+        <div class="panel__body deco-row">
+          <figure class="polaroid">
+            <span class="tape tape--polaroid" aria-hidden="true"></span>
+            <div class="polaroid__img"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-cake"/></svg></div>
+            <figcaption>巷口的糖油粑粑</figcaption>
+          </figure>
+          <div class="deco-list">
+            <div class="deco-item">
+              <span class="deco-sample"><span class="tape tape--sample" aria-hidden="true"></span></span>
+              <div><b>Tape Strip · 胶带</b><p>96 × 24px，标记黄 80%，旋转 -4°，两端锯齿。贴在卡片左上或右上角，压住边框 4px，纯装饰。</p></div>
+            </div>
+            <div class="deco-item">
+              <span class="deco-sample"><svg class="tack" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tack"/></svg></span>
+              <div><b>Pin · 图钉</b><p>黄钉钉在便签或统计卡角落；地点行前另有一枚红色小定位钉。</p></div>
+            </div>
+            <div class="deco-item">
+              <span class="deco-sample"><svg class="clip" viewBox="0 0 24 42" aria-hidden="true"><use href="#i-clip"/></svg></span>
+              <div><b>Paperclip · 回形针</b><p>只别在侧栏卡片上沿，露出半截在卡片外，倾斜 10° 左右。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section container" id="records">
+    <header class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">03</span>RECORD CARD</p>
+      <h2 class="section__title">记录卡</h2>
+      <p class="section__intro">主题的主角。时间、餐次、地点、吃了什么、标签、随记、0–9 张图、一枚印章。同一套结构靠内容多少自然变化，没有图的记录同样成立。</p>
+    </header>
+
+    <div class="feed">
+
+      <article class="note-card feed-card" style="--tilt:-1.2deg">
+        <span class="tape tape--tr" aria-hidden="true"></span>
+        <div class="card-meta">
+          <span class="meal meal--lunch">午餐</span>
+          <time class="card-time" datetime="2026-12-15T12:40">今天 12:40</time>
+        </div>
+        <h3 class="card-title"><span class="card-title__text scribble">红烧牛肉面，汤都喝完了<svg class="scribble__line" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 8 1 14 7 T 26 7 T 38 7 T 50 7 T 62 7 T 74 7 T 86 7 T 98 7 T 110 7 T 118 7" stroke="#4ecdc4" vector-effect="non-scaling-stroke"/></svg></span></h3>
+        <p class="card-place"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>公司楼下 · 阿婆牛肉面</p>
+        <ul class="tags card-tags" aria-label="标签">
+          <li class="tag">#面食</li>
+          <li class="tag">#热乎</li>
+          <li class="tag">#外卖</li>
+          <li class="tag">#微辣</li>
+        </ul>
+        <p class="card-text">牛肉给得实在，汤头偏甜一点。下次想让老板少放面、多放青菜，再加个卤蛋。</p>
+        <div class="photo-grid" role="group" aria-label="3 张配图">
+          <span class="tile tile--yellow"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-noodle"/></svg></span>
+          <span class="tile tile--teal"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-egg"/></svg></span>
+          <span class="tile tile--red"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-tea"/></svg></span>
+        </div>
+        <footer class="card-foot">
+          <span class="stamp stamp--red">吃爽了</span>
+          <span class="card-actions">
+            <button class="link-btn" type="button">改一下</button>
+            <button class="link-btn" type="button">删掉</button>
+          </span>
+        </footer>
+      </article>
+
+      <article class="note-card feed-card" style="--tilt:1.1deg">
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <div class="card-meta">
+          <span class="meal meal--breakfast">早餐</span>
+          <time class="card-time" datetime="2026-12-14T08:15">昨天 08:15</time>
+        </div>
+        <h3 class="card-title"><span class="card-title__text scribble">吐司煎蛋，咖啡洒了半杯<svg class="scribble__line" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 8 1 14 7 T 26 7 T 38 7 T 50 7 T 62 7 T 74 7 T 86 7 T 98 7 T 110 7 T 118 7" stroke="#ff6b6b" vector-effect="non-scaling-stroke"/></svg></span></h3>
+        <p class="card-place"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>家里 · 自己做的</p>
+        <ul class="tags card-tags" aria-label="标签">
+          <li class="tag">#自制</li>
+          <li class="tag">#快手</li>
+          <li class="tag">#翻车</li>
+        </ul>
+        <p class="card-text">蛋煎得<span class="hl">有点老</span>，吐司倒是刚刚好。咖啡洒在键盘边上，擦了半天，现在还有一股咖啡味。</p>
+        <footer class="card-foot">
+          <span class="stamp stamp--teal">还行</span>
+          <span class="card-actions">
+            <button class="link-btn" type="button">改一下</button>
+            <button class="link-btn" type="button">删掉</button>
+          </span>
+        </footer>
+      </article>
+
+      <article class="note-card feed-card" style="--tilt:1.4deg">
+        <span class="tape tape--tr" aria-hidden="true"></span>
+        <div class="card-meta">
+          <span class="meal meal--dinner">晚餐</span>
+          <time class="card-time" datetime="2026-12-13T19:20">12月13日 19:20</time>
+        </div>
+        <h3 class="card-title"><span class="card-title__text">和室友拼了三个菜</span></h3>
+        <p class="card-place"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>巷口 · 老陈川菜</p>
+        <ul class="tags card-tags" aria-label="标签">
+          <li class="tag">#川菜</li>
+          <li class="tag">#聚餐</li>
+          <li class="tag">#下饭</li>
+        </ul>
+        <p class="card-text">水煮肉片、干煸四季豆、番茄蛋汤。米饭加了两碗，最后是扶着墙回去的。</p>
+        <div class="photo-grid" role="group" aria-label="9 张配图">
+          <span class="tile tile--yellow"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-veg"/></svg></span>
+          <span class="tile tile--olive"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-rice"/></svg></span>
+          <span class="tile tile--teal"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-chili"/></svg></span>
+          <span class="tile tile--olive"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-fish"/></svg></span>
+          <span class="tile tile--red"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-egg"/></svg></span>
+          <span class="tile tile--yellow"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-cake"/></svg></span>
+          <span class="tile tile--teal"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-orange"/></svg></span>
+          <span class="tile tile--yellow"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-tea"/></svg></span>
+          <span class="tile tile--red"><svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-dumpling"/></svg></span>
+        </div>
+        <footer class="card-foot">
+          <span class="stamp stamp--red">吃撑了</span>
+          <span class="card-actions">
+            <button class="link-btn" type="button">改一下</button>
+            <button class="link-btn" type="button">删掉</button>
+          </span>
+        </footer>
+      </article>
+
+    </div>
+
+    <p class="feed__note">三种密度，一套结构：1 张图用拍立得，2–9 张走九宫格，没有图就纯文字。标题下划线全页只出现一次，缺的字段直接省略，不留空位。</p>
+  </section>
+
+  <section class="section container" id="layout">
+    <header class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">04</span>LAYOUT</p>
+      <h2 class="section__title">整页怎么摆</h2>
+      <p class="section__intro">首页就是时间线：顶栏 + 一条随手记录输入框 + 2/3 主列记录卡 + 1/3 副列小结。手机端收成一条竖线，副列落到时间线之后。</p>
+    </header>
+
+    <div class="layout-grid">
+      <div>
+        <p class="wire-cap">桌面 · ≥ 960px</p>
+        <div class="wire wire--desktop" aria-hidden="true">
+          <div class="wire__top">
+            <span class="wire__logo">快吃 kuaieat</span>
+            <span class="wire__nav">时间线 · 地点 · 标签 · 关于</span>
+            <span class="wire__btn">记一笔</span>
+          </div>
+          <div class="wire__composer">
+            <span class="wire__ph">今天吃了什么？</span>
+            <span class="wire__btn wire__btn--sm">记下</span>
+          </div>
+          <div class="wire__body">
+            <div class="wire__main">
+              <div class="wire__card is-tilt-l">
+                <b>记录卡</b>
+                <i>标题 · 地点 · 标签 · 随记</i>
+                <div class="wire__thumbs"><u></u><u></u><u></u></div>
+              </div>
+              <div class="wire__card is-tilt-r">
+                <b>纯文字记录</b>
+                <i>没有图也能成立</i>
+              </div>
+              <div class="wire__card">
+                <b>九宫格记录</b>
+                <div class="wire__thumbs wire__thumbs--9"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
+              </div>
+            </div>
+            <aside class="wire__side">
+              <div class="wire__widget">
+                <b>本月小结</b>
+                <i>顿数 · 高频标签 · 常去地点</i>
+              </div>
+              <div class="wire__widget is-tilt-r">
+                <b>常去的地方</b>
+                <i>按次数排</i>
+              </div>
+              <div class="wire__widget">
+                <b>常吃的标签</b>
+                <i>字号随次数变大</i>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="wire-cap">手机 · ＜ 720px</p>
+        <div class="wire wire--mobile" aria-hidden="true">
+          <div class="wire__top">
+            <span class="wire__logo">快吃</span>
+            <span class="wire__btn wire__btn--sm">记一笔</span>
+          </div>
+          <div class="wire__composer">
+            <span class="wire__ph">今天吃了什么？</span>
+            <span class="wire__btn wire__btn--sm">记下</span>
+          </div>
+          <div class="wire__card">
+            <b>记录卡</b>
+            <div class="wire__thumbs"><u></u><u></u><u></u></div>
+          </div>
+          <div class="wire__card">
+            <b>纯文字</b>
+            <i>文字永远在图片前面</i>
+          </div>
+          <div class="wire__card">
+            <b>九宫格</b>
+            <div class="wire__thumbs wire__thumbs--9"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
+          </div>
+          <div class="wire__widget">
+            <b>本月小结</b>
+            <i>时间线之后</i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="layout-notes">
+      <li><b>页面上限 1080px</b>，容器左右留白 24px；区块间距 96px，手机端收到 64px。</li>
+      <li><b>顶栏吸顶</b>，2px 虚线压底：左品牌，中间导航（时间线 / 地点 / 标签 / 关于），右侧「记一笔」；手机端只留品牌与按钮。</li>
+      <li><b>快速记录条</b>紧跟顶栏，只留一个输入框和「记下」；地点、标签、九宫格留给编辑页。</li>
+      <li><b>主列 2/3 放时间线，副列 1/3 放小结</b>：「本月小结 / 常去的地方 / 常吃的标签」，手机端整列落到时间线之后。</li>
+      <li><b>记录卡单列往下排</b>，允许 ±2° 旋转，同屏带旋转的卡片不超过三张；hover 时回正再微微左倾。</li>
+      <li><b>强调要省着用</b>：标题下划线只出现一次，圈注只给「本月小结」的数字，胶带每张卡最多一条。</li>
+    </ul>
+
+    <div class="widgets">
+
+      <article class="note-card widget" style="--tilt:-.8deg">
+        <h3 class="card-title card-title--sub"><span class="card-title__text">这个月</span></h3>
+        <p class="stat-big"><span class="stat-big__pre">记了</span><span class="circled">41 顿<svg class="circled__ring" viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true"><path d="M92 5 C 60 2 20 5 6 20 C -6 36 26 50 60 51 C 90 52 114 42 115 28 C 115 20 110 14 104 10" vector-effect="non-scaling-stroke"/></svg></span></p>
+        <ul class="stat-list">
+          <li><span>面食</span><span class="stat-list__val">12 次 · 吃得最多</span></li>
+          <li><span>阿婆牛肉面</span><span class="stat-list__val">5 次 · 去得最勤</span></li>
+          <li><span>自己做饭</span><span class="stat-list__val">9 次</span></li>
+        </ul>
+        <p class="stat-foot">12 月 1 日 – 12 月 15 日</p>
+      </article>
+
+      <article class="note-card widget" style="--tilt:.9deg">
+        <svg class="widget__clip" viewBox="0 0 24 42" aria-hidden="true"><use href="#i-clip"/></svg>
+        <h3 class="card-title card-title--sub"><span class="card-title__text">常去的地方</span></h3>
+        <ul class="place-list">
+          <li><span class="place-list__name"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>阿婆牛肉面</span><span class="place-list__count">5 次</span></li>
+          <li><span class="place-list__name"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>家里</span><span class="place-list__count">9 次</span></li>
+          <li><span class="place-list__name"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>老陈川菜</span><span class="place-list__count">3 次</span></li>
+          <li><span class="place-list__name"><svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>公司食堂</span><span class="place-list__count">4 次</span></li>
+        </ul>
+      </article>
+
+      <article class="note-card widget" style="--tilt:-.6deg">
+        <h3 class="card-title card-title--sub"><span class="card-title__text">常吃的标签</span></h3>
+        <ul class="tags tags--cloud" aria-label="标签云">
+          <li class="tag tag--xl">#面食</li>
+          <li class="tag tag--md">#微辣</li>
+          <li class="tag tag--lg">#自制</li>
+          <li class="tag tag--sm">#外卖</li>
+          <li class="tag tag--md">#聚餐</li>
+          <li class="tag tag--lg">#热乎</li>
+          <li class="tag tag--sm">#快手</li>
+          <li class="tag tag--md">#川菜</li>
+          <li class="tag tag--sm">#翻车</li>
+          <li class="tag tag--md">#下饭</li>
+          <li class="tag tag--lg">#米饭</li>
+        </ul>
+        <p class="stat-foot">字号越大，这个月出现得越多；颜色轮流取黄与青。</p>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__brand">快吃<span>kuaieat</span></p>
+    <p class="footer__note">个人饮食手账 · 手绘涂鸦风样板页 v0.1 · 落地时颜色与字号写入 theme.json，组件样式对应 app.css</p>
+  </div>
+</footer>
+
+</body>
+</html>

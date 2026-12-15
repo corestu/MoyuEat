@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.code-workspace
+*.sublime-*
+*~
+
+# Local tooling
+.workbuddy/
+node_modules/
+vendor/
+*.log
+.env
+.env.*
+
+# Archives and temp
+*.zip
+*.bak
+*.tmp
+*.swp

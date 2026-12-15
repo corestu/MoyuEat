@@ -1,0 +1,40 @@
+:root {
+  --color-ink: #2c2c2c;
+  --color-cream: #fffef5;
+  --color-marker-red: #ff6b6b;
+  --color-marker-teal: #4ecdc4;
+  --color-marker-yellow: #ffd93d;
+  --color-olive: #a98d16;
+
+  --font-display: 'Baloo 2', 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --text-display: 44px;
+  --leading-display: 1.1;
+  --text-heading: 32px;
+  --leading-heading: 1.15;
+  --text-subheading: 24px;
+  --leading-subheading: 1.25;
+  --text-body-lg: 18px;
+  --leading-body-lg: 1.6;
+  --text-body: 16px;
+  --leading-body: 1.65;
+  --text-label: 14px;
+  --leading-label: 1.35;
+
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+
+  --page-max-width: 1080px;
+  --section-gap: 96px;
+  --card-padding: 32px;
+  --element-gap: 24px;
+
+  --radius-card: 2px;
+  --radius-doodles: 60% 40% 50% 50%;
+}
