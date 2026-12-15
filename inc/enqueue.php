@@ -22,6 +22,20 @@ function kuaieat_enqueue_assets() {
 	wp_enqueue_style( 'kuaieat-components', $uri . '/css/components.css', array( 'kuaieat-base' ), $ver );
 	wp_enqueue_style( 'kuaieat-layout', $uri . '/css/layout.css', array( 'kuaieat-components' ), $ver );
 	wp_enqueue_script( 'kuaieat-app', $uri . '/js/app.js', array(), $ver, true );
+
+	if ( current_user_can( 'edit_posts' ) ) {
+		wp_enqueue_style( 'kuaieat-modal', $uri . '/css/modal.css', array( 'kuaieat-layout' ), $ver );
+		wp_enqueue_script( 'kuaieat-photos', $uri . '/js/photos.js', array(), $ver, true );
+		wp_enqueue_script( 'kuaieat-publish', $uri . '/js/publish.js', array( 'kuaieat-photos' ), $ver, true );
+		wp_localize_script(
+			'kuaieat-publish',
+			'kuaieatPublish',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'kuaieat_edit' ),
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'kuaieat_enqueue_assets' );
 
@@ -49,8 +63,7 @@ function kuaieat_admin_assets( $hook ) {
 
 	$uri = get_template_directory_uri() . '/assets';
 
-	wp_enqueue_media();
 	wp_enqueue_style( 'kuaieat-admin', $uri . '/css/admin.css', array(), KUAIEAT_VERSION );
-	wp_enqueue_script( 'kuaieat-admin', $uri . '/js/admin.js', array(), KUAIEAT_VERSION, true );
+	wp_enqueue_script( 'kuaieat-photos', $uri . '/js/photos.js', array(), KUAIEAT_VERSION, true );
 }
 add_action( 'admin_enqueue_scripts', 'kuaieat_admin_assets' );

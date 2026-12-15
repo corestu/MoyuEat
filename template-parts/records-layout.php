@@ -10,7 +10,7 @@ $args = wp_parse_args(
 		'title'       => '',
 		'description' => '',
 		'show_tabs'   => false,
-		'active_meal' => null,
+		'active_cat'  => null,
 		'show_search' => false,
 	)
 );
@@ -32,7 +32,7 @@ $total_found = (int) $GLOBALS['wp_query']->found_posts;
 		get_search_form();
 	}
 	if ( $args['show_tabs'] ) {
-		kuaieat_meal_tabs( $args['active_meal'] );
+		kuaieat_category_tabs( $args['active_cat'] );
 	}
 	?>
 </div>

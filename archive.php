@@ -14,13 +14,10 @@ if ( is_post_type_archive( 'kuaieat_record' ) ) {
 	$eyebrow = '全部记录';
 	$title   = '吃过的都在这儿';
 	$active  = '';
-} elseif ( is_tax( 'kuaieat_meal' ) ) {
-	$eyebrow = '按餐次看';
-	$title   = single_term_title( '', false );
+} elseif ( is_category() ) {
+	$eyebrow = '按分类看';
+	$title   = single_cat_title( '', false );
 	$active  = $term instanceof WP_Term ? $term->slug : null;
-} elseif ( is_tax( 'kuaieat_place' ) ) {
-	$eyebrow = '按地点看';
-	$title   = kuaieat_place_label( $term );
 } elseif ( is_tag() ) {
 	$eyebrow = '按标签看';
 	$title   = '#' . single_tag_title( '', false );
@@ -33,8 +30,8 @@ get_template_part(
 		'eyebrow'     => $eyebrow,
 		'title'       => $title,
 		'description' => term_description(),
-		'show_tabs'   => is_post_type_archive( 'kuaieat_record' ) || is_tax( 'kuaieat_meal' ),
-		'active_meal' => $active,
+		'show_tabs'   => is_post_type_archive( 'kuaieat_record' ) || is_category(),
+		'active_cat'  => $active,
 	)
 );
 

@@ -32,7 +32,7 @@
       button.disabled = true;
       setMsg('', false);
 
-      fetch(form.action, {
+      fetch(form.getAttribute('action'), {
         method: 'POST',
         body: new FormData(form),
         credentials: 'same-origin',

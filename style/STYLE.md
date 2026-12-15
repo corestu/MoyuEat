@@ -8,10 +8,10 @@
 |---|---|
 | `style/STYLE.md` | 唯一规范入口，令牌与组件规格以本文件为准 |
 | `style/sample.html` | 样板页，自包含可离线打开；类名、状态、数值的最终示例 |
-| `assets/css/` | `tokens` 变量 → `base` 基础 → `components` 组件 → `layout` 版式；`admin.css` 后台元框 |
-| `assets/js/` | `app.js` 前台（随手记、删前确认）；`admin.js` 后台（选图、上限 9 张） |
-| `inc/` | `setup` 支持与查询、`post-types` 内容模型、`meta` 元框与保存、`template-tags` 助手、`front-actions` 前台动作、`enqueue` 资源 |
-| `template-parts/` | `sprite` 涂鸦符号、`record-card` 记录卡、`composer` 随手记、`feed-loop` 列表、`sidebar` 侧栏卡、`records-layout` 归档版式 |
+| `assets/css/` | `tokens` 变量 → `base` 基础 → `components` 组件 → `layout` 版式；`modal.css` 发布弹窗（前台）；`admin.css` 后台元框 |
+| `assets/js/` | `app.js` 前台通用（删前确认）；`photos.js` 外链图片组件（添加、删除、拖拽排序，后台元框与前台弹窗共用）；`publish.js` 前台弹窗（发布、拉取并编辑、删除） |
+| `inc/` | `setup` 支持、查询与伪静态规则版本刷新；`post-types` 内容模型；`meta` 元框与保存；`template-tags` 助手；`front-actions` 前台动作（随手记 / 发布与编辑 / 拉取单条 / 删掉）；`enqueue` 资源 |
+| `template-parts/` | `sprite` 涂鸦符号、`record-card` 记录卡、`composer` 随手记、`publish-modal` 发布弹窗、`feed-loop` 列表、`sidebar` 侧栏卡、`records-layout` 归档版式 |
 
 改动顺序：先改本文件 → 同步 `sample.html` → 再改主题代码。
 
@@ -24,7 +24,7 @@
 | 墨黑 Ink | `#2c2c2c` | `--color-ink` | 虚线边框、正文、标题 |
 | 奶白 Cream | `#fffef5` | `--color-cream` | 页面与卡片底色（同色，靠虚线与彩影分层） |
 | 标记红 | `#ff6b6b` | `--color-marker-red` | 按钮默认影、卡片 hover 影、地点钉、圈注、聚焦描边 |
-| 标记青 | `#4ecdc4` | `--color-marker-teal` | hover 影、焦点框、下划线、链接与早餐底 |
+| 标记青 | `#4ecdc4` | `--color-marker-teal` | hover 影、焦点框、下划线、链接与分类底（色 1） |
 | 标记黄 | `#ffd93d` | `--color-marker-yellow` | 默认卡影、胶带、高亮、标签 hover、聚焦硬影 |
 | 橄榄 | `#a98d16` | `--color-olive` | 暗强调；仅用于压在黄底上的文字与印章 |
 
@@ -44,7 +44,7 @@
 | subheading | display | 600 | 24 / 1.3 | 0 | `.card-title--sub` |
 | body-lg | body | 600 | 18 / 1.6 | 0 | `.hero__lead` |
 | body | body | 400 | 16 / 1.65 | 0 | `.card-text` `.field` |
-| label | display | 600 | 13–14 / 1.35 | .12em 大写 | `.eyebrow` `.meal` `.stamp` `.mini-label` |
+| label | display | 600 | 13–14 / 1.35 | .12em 大写 | `.eyebrow` `.kind` `.stamp` `.mini-label` |
 
 ### 间距 / 圆角 / 阴影
 
@@ -61,54 +61,60 @@
 | 涂鸦按钮 | `.btn-doodle` `--sm` `--soft` `.btn-icon` | 奶白底、2px 虚线墨框、2px 圆角、Baloo 800 18、大写 .12em、12×24、红影 4px | hover 墨黑底奶白字、青影 6px、`translate(-1px,-4px) rotate(1deg)`；active `translate(3px,3px) scale(.98) rotate(0)`、影 none；`--sm` 14px 10×18 影 3px；`--soft` 黄影 3px |
 | 输入框 | `.composer` `.field` | 奶白底、2px 虚线、2px 圆角、12×16、16px、占位符墨黑 30% | focus 描边转红 + `2px 2px 0 黄`，不改盒尺寸 |
 | 标签 | `.tags` `.tag` `.tag--hit` | 2px 虚线、Nunito 600 14、3×10、`#` 前缀 | hover 黄底 + 墨影 2px + `translate(-1px,-1px) rotate(-2deg)`；`--hit` 常亮黄 |
-| 筛选 | `.tabs` `.tab` `.tab.is-on` | Baloo 600 15、6×14、计数用 `<i>` | hover 黄底墨影 3px；选中墨黑底奶白字青影 3px；active 下压去影 |
-| 印章 | `.stamp` `--red` `--teal` `--olive` `--ink` | Baloo 600 14、.12em、4×10、2px 虚线、`rotate(-4deg)`；每顿 1 枚 | 静态 |
+| 筛选 | `.tabs` `.tab` `.tab.is-on` | Baloo 600 15、6×14、不显示计数 | hover 黄底墨影 3px；选中墨黑底奶白字青影 3px；active 下压去影 |
+| 印章 | `.stamp` `--red` `--teal` `--olive` `--ink` | Baloo 600 14、.12em、4×10、2px 虚线、`rotate(-4deg)`；每条 1 枚 | 静态 |
 | 记录卡 | `.note-card` `--tilt` | 奶油底、3px 虚线、2px 圆角、`--card-padding`、黄影 5px、`rotate(var(--tilt))` ±2° | hover `translateY(-4px) rotate(-1deg)`、红影 8px |
 | 卡标题 | `.card-title` `.card-title__text` `--sub` | 32/800/1.22；副标题 24/600 | 默认 `skewX(-3deg)`，随卡 hover 归零 |
-| 餐次 | `.meal` `--breakfast` `--lunch` `--dinner` `--snack` | Baloo 600 13、.12em、2px 虚线、`rotate(-2deg)`、底青 55% / 黄 75% / 红 50% / 橄榄 30% | 静态 |
-| 地点 | `.card-place` `.icon-pin` | Nunito 600 15、红定位钉 18px、文案「范围 · 店名」 | 静态 |
+| 分类标签 | `.kind` `--1` `--2` `--3` `--4` | Baloo 600 13、.12em、2px 虚线、`rotate(-2deg)`、底色按 `term_id % 4` 取青 55% / 黄 75% / 红 50% / 橄榄 30% | 静态；无分类时不渲染 |
+| 地点 | `.card-place` `.icon-pin` | Nunito 600 15、红定位钉 18px、文案「地点 · 店铺/补充」；两个字段都可省略，都空时不渲染 | 静态 |
 | 图片 | `.photo-grid` `.tile` `.tile__img` `.polaroid__photo` | 3 列、gap 8、1:1、2px 虚线、占位底黄 .36 / 青 .32 / 红 .28 / 橄榄 .14、涂鸦占位宽 66% | 静态；0 图不渲染、1 图换 `.polaroid`、2–9 图九宫格 |
-| 卡脚 | `.card-foot` `.link-btn` | 2px 虚线分隔；左印章右操作（改一下 / 删掉）、Nunito 600 14 虚线下划线 | hover 黄底、`translateY(-1px)` |
+| 卡脚 | `.card-foot` `.link-btn` | 2px 虚线分隔；左印章右操作（只显示「改一下」，点击打开前台弹窗编辑；删掉收进弹窗）、Nunito 600 14 虚线下划线 | hover 黄底、`translateY(-1px)` |
 | 胶带 | `.tape` `--tr` `--tl` `--hero` `--polaroid` | 96×24（便签上 80–84）、黄 80%、两端锯齿、-4°、压边框 4px、`z-index:2`、不承载交互 | 静态；每卡 ≤1 条 |
 | 拍立得 | `.polaroid` `.polaroid__img` | 200px、白边 12、1:1 图框、底部标题、黄影 5px、`rotate(3deg)` | hover 回正上浮、红影 8px |
 | 图钉 / 回形针 | `.tack` `.clip` `.widget__clip` | 黄钉 26px；回形针 19×34、`rotate(12deg)` 别在上沿 | 静态 |
-| 强调标记 | `.hl` `.scribble__line` `.circled__ring` | 高亮黄硬底；下划线单周期波浪、描边 3、宽 106%、下压 9px、非缩放描边；圈注开口椭圆、描边 3 红、`rotate(-6deg)` | 下划线每页 ≤1；圈注全页仅 1 处（本月小结数字） |
-| 侧栏卡 | `.widget` `.stat-big` `.stat-list` `.place-list` `.tags--cloud` | 复用 `.note-card`，padding 28 28 30；数字 44/800；行间虚线 2px（墨 .22）；标签云 12/14/16/18 | hover 同卡片；标签云底黄 / 青轮换 |
+| 强调标记 | `.hl` `.scribble__line` `.circled__ring` | 高亮黄硬底；下划线单周期波浪、描边 3、宽 106%、下压 9px、非缩放描边；圈注开口椭圆、描边 3 红、`rotate(-6deg)` | 下划线每页 ≤1；圈注全页仅 1 处（这个月数字） |
+| 侧栏卡 | `.widget` `.stat-big` `.stat-list` `.place-list` `.tags--cloud` | 复用 `.note-card`，padding 28 28 30；数字 44/800；行间虚线 2px（墨 .22）；标签云统一字号，轮流旋转与换底 | hover 同卡片；地点列表只列最近条目，不带次数 |
+| 发布弹窗 | `.modal` `.modal__scroll` `.publish-form` `.publish-field` `.stamp-picker` `.publish-photos` `.publish-foot` | 原生 `<dialog>`：宽 min(680px, 100% - 32px)、3px 虚线、黄影 8px、顶部居中胶带；表单两列（≤560 单列），字段复用 `.field`，地点分「地点」「店铺 / 补充」两格，图片只填外链（最多 9 张、可拖拽排序），印章用 `.stamp` + 选中描青框 | `::backdrop` 墨黑 55%；点遮罩、×、Esc、「先不记」关闭；发布与编辑共用，编辑时预填并显示「删掉这条」（二次确认）；提交中禁用按钮，失败行内红底提示 |
 
 ## 记录卡装配
 
 | 顺序 | 字段 | 元素 | 规则 |
 |---|---|---|---|
-| 1 | 餐次 + 时间 | `.meal` + `time.card-time` | 必填；`time` 带 `datetime` |
+| 1 | 分类 + 时间 | `.kind` + `time.card-time` | 分类取 WordPress 分类（`category`）第一个词条，无则省略；`time` 带 `datetime` |
 | 2 | 名称 | `.card-title__text` | 必填；可加 `.scribble` 下划线（全页 ≤1） |
-| 3 | 地点 | `.card-place` | 必填；无店名写「家里 · 自己做的」 |
+| 3 | 地点 | `.card-place` | 「地点」+「店铺 / 补充」两个字段，后者选填；拼成「地点 · 补充」，都空则省略 |
 | 4 | 标签 | `.card-tags .tag` | 0–n 个，`#` 前缀，每个标签一条链接 |
 | 5 | 随记 | `.card-text` | 可选；`.hl` 每卡 ≤1 |
-| 6 | 图片 | `.photo-grid` / `.polaroid` | 0 张不渲染；1 张拍立得；2–9 张九宫格（3 列） |
-| 7 | 印章 + 操作 | `.card-foot` | 四选一印章或不盖；改一下 / 删掉仅对有权限的登录用户输出 |
+| 6 | 图片 | `.photo-grid` / `.polaroid` | 外链 URL 数组；0 张不渲染；1 张拍立得；2–9 张九宫格（3 列），顺序可在弹窗内拖拽调整 |
+| 7 | 印章 + 操作 | `.card-foot` | 四选一印章或不盖；只显示「改一下」（仅对有权限的登录用户），点击拉取前台弹窗编辑；「删掉这条」只放在弹窗里 |
 
-数据侧（已落地）：记录 = 自定义文章类型 `kuaieat_record`（标题 = 名称，正文 = 随记，发布时间 = 时间，归档 `/records/`）；餐次 = `kuaieat_meal`（早餐 breakfast / 午餐 lunch / 晚餐 dinner / 加餐 snack）；地点 = `kuaieat_place`（可层级，显示为「上级 · 下级」）；多标签 = `post_tag`；印章 = `_kuaieat_stamp`（`shuang` `haixing` `qingdan` `leile`，可空）；图片 = `_kuaieat_photos`（附件 ID 数组，最多 9）。随手记按当前时段自动归餐次（5–10 早餐、11–14 午餐、17–21 晚餐、其余加餐）。
+数据侧（已落地）：记录 = 自定义文章类型 `kuaieat_record`（标题 = 名称，正文 = 随记，发布时间 = 时间，归档 `/records/`）；分类 = WordPress 内置 `category`（与文章共用，不预设词条；首页/归档筛选条只列已有记录用到的分类，不显示计数；归档 `/category/xx/` 同时包含文章与记录）；多标签 = `post_tag`；地点 = 文章元数据 `_kuaieat_place`（地点）与 `_kuaieat_place_extra`（店铺 / 补充），不再注册地点分类法，不自动记住、补全或归档地点，搜索会同时匹配这两个字段；印章 = `_kuaieat_stamp`（`shuang` `haixing` `qingdan` `leile`，可空）；图片 = `_kuaieat_photos`（外链 URL 数组，最多 9，只接受 http/https，不依赖媒体库与附件）。随手记只写标题与时间，不自动挂分类或地点；前台「改一下」通过 `wp_ajax_kuaieat_get_record` 拉取并预填弹窗，保存走同一个发布接口（带 `record_id`）。
 
 ## 布局
 
-- 首页：吸顶顶栏 → 快速记录条（`.composer`）→ 主列 2/3 记录卡 + 副列 1/3 侧栏卡（本月小结 / 常去的地方 / 常吃的标签）→ 页脚
-- 记录卡单列往下排，`--tilt` 取 ±0.6–2°；同屏带旋转的卡 ≤3 张；侧栏卡 3 列
+- 首页：吸顶顶栏 → 快速记录条（`.composer`）→ 记录流 + 侧栏卡（本月 / 最近去的 / 标签）→ 页脚
+- 顶栏与空列表的「记一笔」：有脚本时 `data-publish-open` 打开发布弹窗（名称 / 地点 / 店铺补充 / 分类 / 标签 / 随记 / 外链图片 / 印章），无脚本时仍是指向编辑页的链接；访客指向登录页
+- 卡片与单条页的「改一下」：`data-edit-record` 拉取记录并预填同一个前台弹窗，保存更新原记录；弹窗内的「删掉这条」带二次确认，卡片上不再显示删掉
+- 每页 12 条；首页（含第 2 页起）主查询直接取记录，分页 `/page/2/`；归档 `/records/page/2/`
+- 伪静态：记录 `/records/`、单条 `/records/名称/`、分类 `/category/名称/`、标签 `/tag/名称/`；主题版本变化时自动刷新重写规则（`kuaieat_rewrite_version`）；切换伪静态后如遇 404，到「设置 → 固定链接」保存一次即可生成 `.htaccess`
+- 桌面端记录流 2 列：无图记录占 1 列（一行 2 条）；带图记录（`.feed-card--wide`）独占整行，横版文字在左、图片在右；≤680 全部收成单列，带图卡改为文字在上、图片在下
+- 卡片 `--tilt` 取 ±0.6–2°；同屏带旋转的卡 ≤3 张
 - 页面上限 1080px，容器左右留白 24px
 
 | 断点 | 变化 |
 |---|---|
-| >960 | 主副两列；记录卡 / 侧栏卡 3 列 |
-| ≤960 | 记录卡 / 侧栏卡 2 列 |
-| ≤880 | 头部、面板、布局线框单列 |
+| >960 | 首页主副两列（主列 1fr + 侧栏 308px）；记录流 2 列（带图横版通栏）；侧栏 3 张竖排 |
+| ≤960 | 主列与侧栏上下排；侧栏 3 列 |
+| ≤880 | 头部单列 |
 | ≤760 | 顶栏只留品牌与「记一笔」 |
-| ≤680 | 区块间距 64；记录卡 / 侧栏卡单列；卡内边距 26 24；标题与按钮收紧 |
+| ≤680 | 区块间距 64；记录流单列，带图卡改纵向（文字上、图片下）；侧栏单列；卡内边距 26 24；标题与按钮收紧 |
 | ≤420 | 记录卡标题 28px；按钮 16px |
 
 ## 禁止项
 
 - 不用实线边框、灰色模糊阴影、渐变、等宽字体、大圆角、写实摄影
 - 描边一律虚线 2–3px；阴影一律实心彩影；装饰只用胶带、图钉、回形针、拍立得、涂鸦
-- 强调稀缺：下划线每页 ≤1、圈注全页 1 处、胶带每卡 ≤1、印章每顿 1 枚
+- 强调稀缺：下划线每页 ≤1、圈注全页 1 处、胶带每卡 ≤1、印章每条 1 枚
 - CSS 不写注释；仅多步骤联动逻辑写必要的短注释
 
 ## 可访问性
@@ -128,7 +134,8 @@
 
 ## 未定 / 未验证
 
-- 未执行浏览器测试；PHP 只做了 `php -l` 语法检查，前台交互与断点待上站核对
-- 已覆盖空列表、随手记提交中（按钮禁用）、提交失败（行内提示）；评论样式未定义
+- 未执行浏览器自动化测试；本轮用测试站 + wp-cli/curl 核对发布、编辑更新、删除、外链图片存取与渲染，以及旧媒体库资源不再加载
+- 弹窗内的外链输入校验、拖拽排序与真实浏览器渲染待手动核对
+- 已覆盖空列表、随手记提交中（按钮禁用）、发布失败（行内提示）；评论样式未定义
 - 正文样式只覆盖段落、链接、列表、引用、图片；块编辑器其余区块随首个实际使用补齐
-- 多图排序沿用选择顺序，暂不支持拖拽重排
+- 图片只支持外链 URL，不接媒体库、不支持本地上传；发布弹窗一次只挂一个分类；地点为自由文本（地点 + 店铺 / 补充），不复用也不提供归档

@@ -1,3 +1,6 @@
+.kuaieat-place p { margin: 0 0 12px; }
+.kuaieat-place p:last-child { margin-bottom: 0; }
+.kuaieat-place label { display: block; margin-bottom: 4px; }
 .kuaieat-radios { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
 .kuaieat-radio { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
 .kuaieat-dot { width: 14px; height: 14px; border: 2px dashed #2c2c2c; border-radius: 2px; display: inline-block; flex: none; }
@@ -9,8 +12,16 @@
 .kuaieat-photos__list li {
   position: relative; aspect-ratio: 1 / 1; overflow: hidden;
   border: 2px dashed #2c2c2c; border-radius: 2px; background: #fffef5;
+  cursor: grab;
 }
+.kuaieat-photos__list li.is-dragging { opacity: .35; }
 .kuaieat-photos__list img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kuaieat-photos__add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.kuaieat-photos__url { flex: 1 1 260px; max-width: 420px; }
+.kuaieat-photos__count { margin: 0 0 8px; color: #50575e; }
+.kuaieat-photos__msg { margin: 0 0 8px; }
+.kuaieat-photos__msg:empty { display: none; }
+.kuaieat-photos__msg.is-error { color: #b32d2e; }
 .kuaieat-photos__remove {
   position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; padding: 0;
   border: 2px dashed #2c2c2c; border-radius: 2px;

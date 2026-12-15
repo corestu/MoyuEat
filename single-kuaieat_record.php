@@ -11,20 +11,19 @@ get_header();
 		the_post();
 
 		$post_id   = (int) get_the_ID();
-		$meal      = kuaieat_primary_term( $post_id, 'kuaieat_meal' );
+		$kind      = kuaieat_primary_term( $post_id, 'category' );
 		$place     = kuaieat_record_place( $post_id );
 		$stamp     = kuaieat_stamp( $post_id );
 		$tags      = get_the_tags( $post_id );
 		$can_edit  = current_user_can( 'edit_post', $post_id );
-		$can_trash = current_user_can( 'delete_post', $post_id );
 		?>
 		<article <?php post_class( 'container single-wrap' ); ?>>
 			<p class="single-back"><a class="link-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>">← 回到时间线</a></p>
 			<div class="note-card note-card--static single-card">
 				<span class="tape tape--tr" aria-hidden="true"></span>
 				<div class="card-meta">
-					<?php if ( $meal ) : ?>
-						<span class="meal meal--<?php echo esc_attr( $meal->slug ); ?>"><?php echo esc_html( $meal->name ); ?></span>
+					<?php if ( $kind ) : ?>
+						<span class="kind kind--<?php echo esc_attr( kuaieat_term_tone( $kind->term_id ) ); ?>"><?php echo esc_html( $kind->name ); ?></span>
 					<?php endif; ?>
 					<time class="card-time" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'Y年n月j日 H:i' ) ); ?></time>
 				</div>
@@ -46,7 +45,7 @@ get_header();
 					<div class="card-text prose"><?php the_content(); ?></div>
 				<?php endif; ?>
 				<?php kuaieat_render_photos( $post_id, true ); ?>
-				<?php if ( $stamp || $can_edit || $can_trash ) : ?>
+				<?php if ( $stamp || $can_edit ) : ?>
 					<footer class="card-foot">
 						<?php if ( $stamp ) : ?>
 							<span class="stamp stamp--<?php echo esc_attr( $stamp['class'] ); ?>"><?php echo esc_html( $stamp['label'] ); ?></span>
@@ -55,10 +54,7 @@ get_header();
 						<?php endif; ?>
 						<span class="card-actions">
 							<?php if ( $can_edit ) : ?>
-								<a class="link-btn" href="<?php echo esc_url( (string) get_edit_post_link( $post_id ) ); ?>">改一下</a>
-							<?php endif; ?>
-							<?php if ( $can_trash ) : ?>
-								<a class="link-btn" href="<?php echo esc_url( kuaieat_trash_url( $post_id ) ); ?>" data-confirm="删掉这条记录？">删掉</a>
+								<a class="link-btn" href="<?php echo esc_url( (string) get_edit_post_link( $post_id ) ); ?>" data-edit-record="<?php echo esc_attr( $post_id ); ?>">改一下</a>
 							<?php endif; ?>
 						</span>
 					</footer>

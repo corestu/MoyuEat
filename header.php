@@ -35,7 +35,7 @@
 			);
 			?>
 		</nav>
-		<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>">
+		<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>"<?php echo current_user_can( 'edit_posts' ) ? ' data-publish-open' : ''; ?>>
 			<svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
 			记一笔
 		</a>
