@@ -124,6 +124,7 @@ body.admin-bar .topbar { top: var(--wp-admin--admin-bar--height, 32px); }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; padding: 30px 0 48px; }
 .footer__brand { margin: 0; font: 800 22px/1.2 var(--font-display); letter-spacing: .02em; transform: skewX(-3deg); }
 .footer__brand span { margin-left: 6px; font: 600 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.footer__copyright { margin: 0 0 0 auto; text-align: right; font: 400 14px/1.5 var(--font-body); }
 
 .nav-status {
   position: fixed; z-index: 49; right: 20px; bottom: 20px; margin: 0;

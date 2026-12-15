@@ -23,8 +23,8 @@ if ( is_front_page() && is_home() ) {
 ?>
 <main id="main" class="site-main" data-kuaieat-view>
 	<section class="hero container">
-		<h1 class="hero__title"><span class="hl">我的饮食图鉴</span></h1>
-		<p class="hero__lead">吃过的东西，挑一些记下来。</p>
+		<h1 class="hero__title"><span class="hl">摸鱼大王的饮食图鉴</span></h1>
+		<p class="hero__lead">摸鱼之余，吃顿好的。</p>
 		<?php get_search_form(); ?>
 	</section>
 

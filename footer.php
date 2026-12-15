@@ -6,6 +6,7 @@
 <footer class="footer">
 	<div class="container footer__inner">
 		<p class="footer__brand">快吃<span>kuaieat</span></p>
+		<p class="footer__copyright">© <?php echo esc_html( wp_date( 'Y' ) ); ?> <a class="link-btn" href="https://moyu.plus/" rel="author">摸鱼大王</a> 版权所有</p>
 	</div>
 </footer>
 <p class="nav-status" role="status" data-kuaieat-nav-status></p>
