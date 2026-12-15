@@ -12,6 +12,7 @@
   const view = () => document.querySelector('#main[data-kuaieat-view]');
   const navStatus = document.querySelector('[data-kuaieat-nav-status]');
   const dialog = document.querySelector('[data-kuaieat-editor]');
+  const loginDialog = document.querySelector('[data-kuaieat-login]');
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const siteMenu = document.querySelector('[data-site-menu]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -265,10 +266,22 @@
     });
   }
 
+  loginDialog?.addEventListener('click', (event) => {
+    if (event.target === loginDialog || event.target.closest('[data-login-close]')) {
+      loginDialog.close();
+    }
+  });
+
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href]');
     if (!link || link.target || link.hasAttribute('download')) return;
+
+    if (link.matches('[data-login-prompt-open]') && typeof loginDialog?.showModal === 'function') {
+      event.preventDefault();
+      loginDialog.showModal();
+      return;
+    }
 
     if (link.matches('[data-publish-open], [data-edit-record]') && typeof dialog?.showModal === 'function') {
       event.preventDefault();
@@ -276,7 +289,7 @@
       return;
     }
 
-    if (!view() || !link.matches('[data-kuaieat-link], .pager a, .single-nav a')) return;
+    if (!view() || !link.matches('[data-kuaieat-link], .topnav a, .pager a, .single-nav a')) return;
     const url = new URL(link.href);
     if (url.origin !== location.origin || url.hash || url.href === location.href) return;
     event.preventDefault();

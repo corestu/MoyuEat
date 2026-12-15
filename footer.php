@@ -11,6 +11,9 @@
 </footer>
 <p class="nav-status" role="status" data-kuaieat-nav-status></p>
 <?php get_template_part( 'template-parts/editor-dialog' ); ?>
+<?php if ( ! is_user_logged_in() ) : ?>
+	<?php get_template_part( 'template-parts/login-dialog' ); ?>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

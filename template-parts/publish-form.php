@@ -77,6 +77,7 @@ $photos     = $id ? kuaieat_photos( $id ) : array();
 		</div>
 	</div>
 	<div class="publish-foot">
+		<a class="link-btn" href="<?php echo esc_url( admin_url() ); ?>" target="_blank" rel="noopener">控制台</a>
 		<p class="publish-foot__msg" data-publish-msg role="status"></p>
 		<div class="publish-foot__actions">
 			<?php if ( $id && current_user_can( 'delete_post', $id ) ) : ?>

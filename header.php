@@ -42,7 +42,7 @@ $can_publish = current_user_can( 'publish_posts' );
 				?>
 			</nav>
 			<?php if ( $can_publish || ! is_user_logged_in() ) : ?>
-				<a class="btn-doodle btn-doodle--sm topbar__publish" href="<?php echo esc_url( kuaieat_add_url() ); ?>"<?php if ( $can_publish ) : ?> data-publish-open<?php else : ?> target="_blank" rel="noopener"<?php endif; ?>>
+				<a class="btn-doodle btn-doodle--sm topbar__publish" href="<?php echo esc_url( $can_publish ? kuaieat_add_url() : wp_login_url( kuaieat_add_url() ) ); ?>"<?php if ( $can_publish ) : ?> data-publish-open<?php else : ?> data-login-prompt-open<?php endif; ?>>
 					<svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
 					记一笔
 				</a>
