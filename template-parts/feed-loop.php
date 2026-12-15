@@ -15,9 +15,7 @@ $query = isset( $args['query'] ) && $args['query'] instanceof WP_Query ? $args['
 				'template-parts/record-card',
 				null,
 				array(
-					'tilt'      => kuaieat_tilt( $index ),
-					'underline' => 0 === $index,
-					'actions'   => true,
+					'index' => $index,
 				)
 			);
 			$index++;

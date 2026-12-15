@@ -10,14 +10,14 @@ $args = wp_parse_args(
 		'title'       => '',
 		'description' => '',
 		'show_tabs'   => false,
-		'active_cat'  => null,
+		'active_cat'  => 0,
 		'show_search' => false,
 	)
 );
 
 $total_found = (int) $GLOBALS['wp_query']->found_posts;
 ?>
-<main id="main" class="site-main">
+<main id="main" class="site-main" data-kuaieat-view>
 <div class="archive-head container">
 	<?php if ( $args['eyebrow'] ) : ?>
 		<p class="eyebrow"><?php echo esc_html( $args['eyebrow'] ); ?></p>

@@ -6,8 +6,8 @@
   --color-marker-yellow: #ffd93d;
   --color-olive: #a98d16;
 
-  --font-display: 'Baloo 2', 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-body: 'Nunito', 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-body: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 
   --text-display: 44px;
   --leading-display: 1.1;

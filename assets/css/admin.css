@@ -22,9 +22,12 @@
 .kuaieat-photos__msg { margin: 0 0 8px; }
 .kuaieat-photos__msg:empty { display: none; }
 .kuaieat-photos__msg.is-error { color: #b32d2e; }
-.kuaieat-photos__remove {
-  position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; padding: 0;
+:is(.kuaieat-photos__remove, .kuaieat-photos__move) {
+  position: absolute; top: 4px; width: 24px; height: 24px; padding: 0;
   border: 2px dashed #2c2c2c; border-radius: 2px;
   background: #ffd93d; color: #2c2c2c; font-weight: 700; line-height: 1; cursor: pointer;
 }
+.kuaieat-photos__remove { right: 4px; }
+.kuaieat-photos__move { left: 4px; background: #fffef5; }
+.kuaieat-photos__move:hover { background: #4ecdc4; }
 .kuaieat-photos__remove:hover { background: #ff6b6b; }

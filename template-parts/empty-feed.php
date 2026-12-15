@@ -5,7 +5,18 @@
 ?>
 <div class="note-card note-card--static feed__empty">
 	<svg class="food-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-noodle"/></svg>
-	<h2>还没记下任何一条</h2>
-	<p>从今天吃了什么开始，一句话也行；地点、标签和照片可以之后慢慢补。</p>
-	<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>"<?php echo current_user_can( 'edit_posts' ) ? ' data-publish-open' : ''; ?>><?php echo current_user_can( 'edit_posts' ) ? '记一笔' : '登录后记一笔'; ?></a>
+	<?php if ( is_search() ) : ?>
+		<h2>没找到相关记录</h2>
+		<p>可以换个菜名、店名或地点试试。</p>
+	<?php elseif ( is_front_page() && ! is_paged() ) : ?>
+		<h2>图鉴还是空的</h2>
+		<?php if ( current_user_can( 'publish_posts' ) ) : ?>
+			<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>" data-publish-open>记第一条</a>
+		<?php endif; ?>
+	<?php else : ?>
+		<h2>这里还没有记录</h2>
+	<?php endif; ?>
+	<?php if ( ! is_front_page() ) : ?>
+		<a class="link-btn" href="<?php echo esc_url( kuaieat_category_url() ); ?>" data-kuaieat-link>浏览全部记录</a>
+	<?php endif; ?>
 </div>

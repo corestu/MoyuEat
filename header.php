@@ -17,7 +17,7 @@
 <a class="screen-reader-text" href="#main">跳到内容</a>
 <header class="topbar">
 	<div class="container topbar__inner">
-		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" data-kuaieat-link>
 			<span class="brand__tape" aria-hidden="true"></span>
 			<span class="brand__cn">快吃</span>
 			<span class="brand__en">kuaieat</span>
@@ -35,9 +35,11 @@
 			);
 			?>
 		</nav>
-		<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>"<?php echo current_user_can( 'edit_posts' ) ? ' data-publish-open' : ''; ?>>
-			<svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-			记一笔
-		</a>
+		<?php if ( current_user_can( 'publish_posts' ) ) : ?>
+			<a class="btn-doodle btn-doodle--sm" href="<?php echo esc_url( kuaieat_add_url() ); ?>" data-publish-open>
+				<svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 v14 M3.5 10 h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+				记一笔
+			</a>
+		<?php endif; ?>
 	</div>
 </header>

@@ -203,21 +203,14 @@ function kuaieat_photos_box( $post ) {
 	?>
 	<div class="kuaieat-photos" data-photos data-max="9">
 		<input type="hidden" name="kuaieat_photos" value="<?php echo esc_attr( wp_json_encode( $urls ) ); ?>" data-photos-input>
-		<ul class="kuaieat-photos__list" data-photos-list>
-			<?php foreach ( $urls as $url ) : ?>
-				<li data-url="<?php echo esc_url( $url ); ?>" draggable="true">
-					<img src="<?php echo esc_url( $url ); ?>" alt="">
-					<button type="button" class="kuaieat-photos__remove" aria-label="移除这张">×</button>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+		<ul class="kuaieat-photos__list" data-photos-list></ul>
 		<div class="kuaieat-photos__add">
 			<input type="url" class="kuaieat-photos__url" data-photos-url placeholder="粘贴图片外链，如 https://…" aria-label="图片外链">
 			<button type="button" class="button" data-photos-add>加进去</button>
 		</div>
-		<p class="kuaieat-photos__count" data-photos-count>已添加 <?php echo esc_html( count( $urls ) ); ?> / 9 张 · 拖拽缩略图调整顺序</p>
+		<p class="kuaieat-photos__count" data-photos-count></p>
 		<p class="kuaieat-photos__msg" data-photos-msg role="status" aria-live="polite"></p>
-		<p class="description">只用外链图片：1 张显示为拍立得，2–9 张按顺序排九宫格。</p>
+		<p class="description">图鉴显示第一张，详情页可以查看全部照片。</p>
 	</div>
 	<?php
 }

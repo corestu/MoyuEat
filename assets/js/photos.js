@@ -1,218 +1,144 @@
-(function () {
+(() => {
   'use strict';
 
-  var initBox = function (photosBox) {
-    var input = photosBox.querySelector('[data-photos-input]');
-    var list = photosBox.querySelector('[data-photos-list]');
-    var urlInput = photosBox.querySelector('[data-photos-url]');
-    var add = photosBox.querySelector('[data-photos-add]');
-    var count = photosBox.querySelector('[data-photos-count]');
-    var msg = photosBox.querySelector('[data-photos-msg]');
+  function initPhotos(box) {
+    if (box.dataset.photosReady) return;
 
-    if (photosBox.getAttribute('data-photos-ready') || !input || !list || !urlInput || !add) {
-      return;
+    box.dataset.photosReady = 'true';
+    const input = box.querySelector('[data-photos-input]');
+    const list = box.querySelector('[data-photos-list]');
+    const urlInput = box.querySelector('[data-photos-url]');
+    const add = box.querySelector('[data-photos-add]');
+    const count = box.querySelector('[data-photos-count]');
+    const message = box.querySelector('[data-photos-msg]');
+    const max = Number(box.dataset.max) || 9;
+    let dragging;
+
+    const items = () => [...list.children];
+
+    function sync() {
+      const photos = items();
+      input.value = JSON.stringify(photos.map((item) => item.dataset.url));
+      add.disabled = photos.length >= max;
+      count.textContent = photos.length + ' / ' + max + ' 张 · 第一张作封面';
+      photos.forEach((item, index) => {
+        const move = item.querySelector('[data-photo-move]');
+        move.hidden = index === 0;
+        move.setAttribute('aria-label', '将第 ' + (index + 1) + ' 张照片前移');
+        item.querySelector('[data-photo-remove]').setAttribute('aria-label', '移除第 ' + (index + 1) + ' 张照片');
+      });
     }
 
-    photosBox.setAttribute('data-photos-ready', '1');
-
-    var max = parseInt(photosBox.getAttribute('data-max'), 10) || 9;
-    var dragging = null;
-    var overItem = null;
-
-    var setMsg = function (text, isError) {
-      if (!msg) {
-        return;
-      }
-      msg.textContent = text || '';
-      msg.classList.toggle('is-error', !!isError);
-    };
-
-    var getUrls = function () {
-      return Array.prototype.map.call(list.querySelectorAll('li[data-url]'), function (li) {
-        return li.getAttribute('data-url');
-      }).filter(Boolean);
-    };
-
-    var sync = function () {
-      var urls = getUrls();
-      input.value = JSON.stringify(urls);
-      add.disabled = urls.length >= max;
-      if (count) {
-        count.textContent = '已添加 ' + Math.min(urls.length, max) + ' / ' + max + ' 张 · 拖拽缩略图调整顺序';
-      }
-    };
-
-    var makeItem = function (url, index) {
-      var li = document.createElement('li');
-      var img = document.createElement('img');
-      var remove = document.createElement('button');
-
-      li.setAttribute('data-url', url);
-      li.setAttribute('draggable', 'true');
-      img.src = url;
-      img.alt = '';
-      img.setAttribute('draggable', 'false');
+    function appendPhoto(url) {
+      const item = document.createElement('li');
+      item.dataset.url = url;
+      item.draggable = true;
+      const image = new Image();
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.draggable = false;
+      image.src = url;
+      const move = document.createElement('button');
+      move.type = 'button';
+      move.className = 'kuaieat-photos__move';
+      move.dataset.photoMove = '';
+      move.textContent = '←';
+      const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'kuaieat-photos__remove';
-      remove.setAttribute('aria-label', '移除第 ' + (index + 1) + ' 张');
+      remove.dataset.photoRemove = '';
       remove.textContent = '×';
+      item.append(image, move, remove);
+      list.append(item);
+    }
 
-      li.appendChild(img);
-      li.appendChild(remove);
-
-      return li;
-    };
-
-    var render = function (urls) {
-      list.innerHTML = '';
-      urls.slice(0, max).forEach(function (url, index) {
-        list.appendChild(makeItem(url, index));
-      });
-      sync();
-    };
-
-    var addUrl = function () {
-      var raw = urlInput.value.trim();
-
-      if (!raw) {
-        setMsg('先粘贴一个图片外链', true);
-        urlInput.focus();
-        return;
-      }
-
-      var normalized;
+    function addUrl() {
+      let url;
       try {
-        var parsed = new URL(raw);
-        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-          throw new Error('protocol');
-        }
-        normalized = parsed.href;
-      } catch (error) {
-        setMsg('图片外链要以 http:// 或 https:// 开头', true);
+        url = new URL(urlInput.value.trim());
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new Error();
+      } catch {
+        message.textContent = '请填写以 http:// 或 https:// 开头的图片链接。';
+        message.classList.add('is-error');
         urlInput.focus();
-        return;
+        return false;
       }
 
-      var urls = getUrls();
-      if (urls.indexOf(normalized) !== -1) {
-        setMsg('这张图已经加过了', true);
+      if (items().some((item) => item.dataset.url === url.href) || list.children.length >= max) {
+        message.textContent = list.children.length >= max ? '最多添加 ' + max + ' 张。' : '这张照片已经添加了。';
+        message.classList.add('is-error');
         urlInput.focus();
-        return;
-      }
-      if (urls.length >= max) {
-        setMsg('最多 ' + max + ' 张', true);
-        return;
+        return false;
       }
 
-      urls.push(normalized);
-      render(urls);
-      urlInput.value = '';
-      setMsg('', false);
-      urlInput.focus();
-    };
-
-    list.addEventListener('click', function (event) {
-      var button = event.target.closest ? event.target.closest('.kuaieat-photos__remove') : null;
-
-      if (!button) {
-        return;
-      }
-
-      var li = button.closest('li[data-url]');
-      if (li) {
-        li.parentNode.removeChild(li);
-      }
+      appendPhoto(url.href);
       sync();
-      setMsg('', false);
-    });
+      urlInput.value = '';
+      message.textContent = '';
+      message.classList.remove('is-error');
+      urlInput.focus();
+      return true;
+    }
 
     add.addEventListener('click', addUrl);
-
-    urlInput.addEventListener('keydown', function (event) {
-      if ('Enter' === event.key) {
-        event.preventDefault();
-        addUrl();
-      }
-    });
-
-    list.addEventListener('dragstart', function (event) {
-      var li = event.target.closest ? event.target.closest('li[data-url]') : null;
-
-      if (!li) {
-        return;
-      }
-
-      dragging = li;
-      overItem = null;
-      li.classList.add('is-dragging');
-
-      if (event.dataTransfer) {
-        event.dataTransfer.effectAllowed = 'move';
-        event.dataTransfer.setData('text/plain', li.getAttribute('data-url') || '');
-      }
-    });
-
-    list.addEventListener('dragover', function (event) {
-      if (!dragging) {
-        return;
-      }
+    urlInput.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
       event.preventDefault();
-      if (event.dataTransfer) {
-        event.dataTransfer.dropEffect = 'move';
-      }
-
-      var hover = event.target.closest ? event.target.closest('li[data-url]') : null;
-      if (hover && hover !== dragging) {
-        overItem = hover;
-      }
+      addUrl();
     });
 
-    list.addEventListener('drop', function (event) {
-      if (!dragging) {
-        return;
-      }
-      event.preventDefault();
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const item = button.closest('li');
 
-      var target = overItem || (event.target.closest ? event.target.closest('li[data-url]') : null);
+      if (button.hasAttribute('data-photo-remove')) {
+        const neighbor = item.nextElementSibling || item.previousElementSibling;
+        item.remove();
+        sync();
+        (neighbor?.querySelector('[data-photo-remove]') || urlInput).focus();
+      } else if (item.previousElementSibling) {
+        list.insertBefore(item, item.previousElementSibling);
+        sync();
+        (button.hidden ? item.querySelector('[data-photo-remove]') : button).focus();
+      }
+      message.textContent = '';
+    });
+
+    list.addEventListener('dragstart', (event) => {
+      dragging = event.target.closest('li');
+      if (!dragging) return;
+      dragging.classList.add('is-dragging');
+      event.dataTransfer.setData('text/plain', dragging.dataset.url);
+      event.dataTransfer.effectAllowed = 'move';
+    });
+
+    list.addEventListener('dragover', (event) => {
+      if (dragging) event.preventDefault();
+    });
+
+    list.addEventListener('drop', (event) => {
+      if (!dragging) return;
+      event.preventDefault();
+      const target = event.target.closest('li');
       if (target && target !== dragging) {
-        var items = Array.prototype.slice.call(list.children);
-        var from = items.indexOf(dragging);
-        var to = items.indexOf(target);
-
-        if (from < to) {
-          list.insertBefore(dragging, target.nextSibling);
-        } else {
-          list.insertBefore(dragging, target);
-        }
+        const movingForward = items().indexOf(dragging) < items().indexOf(target);
+        list.insertBefore(dragging, movingForward ? target.nextElementSibling : target);
+        sync();
       }
+    });
 
-      dragging.classList.remove('is-dragging');
+    list.addEventListener('dragend', () => {
+      dragging?.classList.remove('is-dragging');
       dragging = null;
-      overItem = null;
-      sync();
     });
 
-    list.addEventListener('dragend', function () {
-      if (dragging) {
-        dragging.classList.remove('is-dragging');
-        dragging = null;
-      }
-      overItem = null;
-      sync();
-    });
+    box.kuaieatAddPendingPhoto = () => !urlInput.value.trim() || addUrl();
+    JSON.parse(input.value).slice(0, max).forEach(appendPhoto);
+    sync();
+  }
 
-    photosBox.kuaieatPhotosReset = function () {
-      render([]);
-      setMsg('', false);
-    };
-
-    photosBox.kuaieatPhotosSet = function (urls) {
-      render(Array.isArray(urls) ? urls : []);
-      setMsg('', false);
-    };
-
-    render(getUrls());
-  };
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-photos]'), initBox);
+  window.kuaieatInitPhotos = initPhotos;
+  document.querySelectorAll('[data-photos]').forEach(initPhotos);
 })();

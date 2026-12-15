@@ -30,10 +30,4 @@ img { max-width: 100%; height: auto; }
   margin: 0 0 14px;
   font: 600 13px/1.35 var(--font-display); letter-spacing: .12em; text-transform: uppercase;
 }
-.eyebrow__num {
-  display: inline-grid; place-items: center; min-width: 28px; padding: 3px 7px;
-  background: var(--color-ink); color: var(--color-cream);
-  font: 600 12px/1.2 var(--font-display); letter-spacing: .08em;
-  border-radius: var(--radius-card); transform: rotate(-2deg);
-}
 [hidden] { display: none !important; }

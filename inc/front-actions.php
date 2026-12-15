@@ -1,6 +1,6 @@
 <?php
 /**
- * 前台「记下」与「删掉」动作
+ * Front-end editor requests.
  *
  * @package kuaieat
  */
@@ -9,279 +9,133 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function kuaieat_handle_quick_add() {
-	$ajax = isset( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && 'XMLHttpRequest' === $_SERVER['HTTP_X_REQUESTED_WITH'];
+function kuaieat_editor_check_nonce() {
+	if ( ! check_ajax_referer( 'kuaieat_editor', 'nonce', false ) ) {
+		wp_send_json_error( array( 'message' => '页面已过期，请刷新后再试。' ), 403 );
+	}
+}
 
-	if ( ! current_user_can( 'edit_posts' ) ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '没有权限' ), 403 );
-		}
-		wp_die( '没有权限', 403 );
+function kuaieat_editor_input( $name ) {
+	return isset( $_POST[ $name ] ) && is_string( $_POST[ $name ] ) ? wp_unslash( $_POST[ $name ] ) : '';
+}
+
+function kuaieat_editor_record( $id, $capability ) {
+	$post = get_post( $id );
+	if ( ! $post || 'kuaieat_record' !== $post->post_type || 'trash' === $post->post_status ) {
+		wp_send_json_error( array( 'message' => '找不到这条记录。' ), 404 );
+	}
+	if ( ! current_user_can( $capability, $id ) ) {
+		wp_send_json_error( array( 'message' => '你没有操作这条记录的权限。' ), 403 );
+	}
+	return $post;
+}
+
+function kuaieat_editor_form() {
+	kuaieat_editor_check_nonce();
+
+	$id   = absint( kuaieat_editor_input( 'id' ) );
+	$post = $id ? kuaieat_editor_record( $id, 'edit_post' ) : null;
+	if ( ! $post && ! current_user_can( 'publish_posts' ) ) {
+		wp_send_json_error( array( 'message' => '你没有发布记录的权限。' ), 403 );
 	}
 
-	$nonce = isset( $_POST['kuaieat_nonce'] ) ? sanitize_key( wp_unslash( $_POST['kuaieat_nonce'] ) ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'kuaieat_quick_add' ) ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '页面过期了，刷新再试' ), 403 );
-		}
-		wp_safe_redirect( home_url( '/' ) );
-		exit;
+	ob_start();
+	get_template_part( 'template-parts/publish-form', null, array( 'record' => $post ) );
+	wp_send_json_success( array( 'form' => ob_get_clean() ) );
+}
+add_action( 'wp_ajax_kuaieat_editor', 'kuaieat_editor_form' );
+
+function kuaieat_editor_tag_names( $id ) {
+	$tags = get_the_terms( $id, 'post_tag' );
+	return $tags && ! is_wp_error( $tags ) ? wp_list_pluck( $tags, 'name' ) : array();
+}
+
+function kuaieat_editor_save() {
+	kuaieat_editor_check_nonce();
+
+	$id   = absint( kuaieat_editor_input( 'id' ) );
+	$post = $id ? kuaieat_editor_record( $id, 'edit_post' ) : null;
+	if ( ! $post && ! current_user_can( 'publish_posts' ) ) {
+		wp_send_json_error( array( 'message' => '你没有发布记录的权限。' ), 403 );
 	}
 
-	$title = isset( $_POST['title'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['title'] ) ) ) : '';
-	if ( '' === $title ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '先写一句吃了什么' ), 400 );
-		}
-		wp_safe_redirect( home_url( '/' ) );
-		exit;
+	$raw_title = kuaieat_editor_input( 'title' );
+	$title     = $post && $raw_title === $post->post_title ? $raw_title : sanitize_text_field( $raw_title );
+	if ( '' === trim( $title ) ) {
+		wp_send_json_error( array( 'message' => '请填写食物名称。' ), 400 );
+	}
+	if ( ( ! $post || $title !== $post->post_title ) && mb_strlen( $title ) > 80 ) {
+		wp_send_json_error( array( 'message' => '名称最多写 80 个字。' ), 400 );
 	}
 
-	$post_id = wp_insert_post(
-		array(
-			'post_type'   => 'kuaieat_record',
-			'post_status' => 'publish',
-			'post_title'  => $title,
-			'post_author' => get_current_user_id(),
-		),
-		true
+	$data = array(
+		'post_title' => $title,
 	);
+	$content = str_replace( array( "\r\n", "\r" ), "\n", kuaieat_editor_input( 'content' ) );
+	if ( ! $post || $content !== str_replace( array( "\r\n", "\r" ), "\n", $post->post_content ) ) {
+		$data['post_content'] = wp_kses_post( $content );
+	}
 
-	if ( is_wp_error( $post_id ) ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '没记上，再试一次' ), 500 );
+	$category = absint( kuaieat_editor_input( 'category' ) );
+	$current  = $id ? kuaieat_primary_term( $id, 'category' ) : null;
+	if ( $category !== ( $current ? (int) $current->term_id : 0 ) ) {
+		if ( ! current_user_can( 'assign_categories' ) || ( $category && ! term_exists( $category, 'category' ) ) ) {
+			wp_send_json_error( array( 'message' => '这个分类无法使用。' ), 400 );
 		}
-		wp_safe_redirect( home_url( '/' ) );
-		exit;
+		$data['post_category'] = $category ? array( $category ) : array();
 	}
 
-	$edit_url = admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' );
-	if ( $ajax ) {
-		wp_send_json_success( array( 'editUrl' => $edit_url ) );
-	}
-
-	wp_safe_redirect( $edit_url );
-	exit;
-}
-add_action( 'admin_post_kuaieat_quick_add', 'kuaieat_handle_quick_add' );
-
-function kuaieat_trash_url( $post_id ) {
-	return add_query_arg(
-		array(
-			'action'   => 'kuaieat_trash_record',
-			'post'     => (int) $post_id,
-			'_wpnonce' => wp_create_nonce( 'kuaieat_trash_' . (int) $post_id ),
-		),
-		admin_url( 'admin-post.php' )
-	);
-}
-
-function kuaieat_handle_trash_record() {
-	$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
-
-	if ( ! $post_id || ! current_user_can( 'delete_post', $post_id ) ) {
-		wp_die( '没有权限', 403 );
-	}
-
-	check_admin_referer( 'kuaieat_trash_' . $post_id );
-
-	if ( 'kuaieat_record' !== get_post_type( $post_id ) ) {
-		wp_die( '无效记录', 400 );
-	}
-
-	$permalink = get_permalink( $post_id );
-	wp_trash_post( $post_id );
-
-	$back = wp_get_referer();
-	if ( ! $back || untrailingslashit( $back ) === untrailingslashit( $permalink ) ) {
-		$back = home_url( '/' );
-	}
-
-	wp_safe_redirect( $back );
-	exit;
-}
-add_action( 'admin_post_kuaieat_trash_record', 'kuaieat_handle_trash_record' );
-
-function kuaieat_parse_list( $raw ) {
-	$parts = preg_split( '/[,，、\s]+/u', (string) $raw );
-	$items = array();
-
-	foreach ( $parts as $part ) {
-		$part = sanitize_text_field( $part );
-		if ( '' !== $part && ! in_array( $part, $items, true ) ) {
-			$items[] = $part;
+	$raw_tags = kuaieat_editor_input( 'tags' );
+	if ( $raw_tags !== implode( '，', $id ? kuaieat_editor_tag_names( $id ) : array() ) ) {
+		if ( ! current_user_can( get_taxonomy( 'post_tag' )->cap->assign_terms ) ) {
+			wp_send_json_error( array( 'message' => '你没有设置标签的权限。' ), 403 );
 		}
+		$tags = array_map( 'sanitize_text_field', preg_split( '/[,，、]+/u', $raw_tags ) ?: array() );
+		$data['tax_input']['post_tag'] = array_values( array_unique( array_filter( $tags, 'strlen' ) ) );
 	}
 
-	return $items;
-}
-
-function kuaieat_handle_publish() {
-	$ajax = isset( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && 'XMLHttpRequest' === $_SERVER['HTTP_X_REQUESTED_WITH'];
-
-	if ( ! current_user_can( 'edit_posts' ) ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '没有权限' ), 403 );
-		}
-		wp_die( '没有权限', 403 );
-	}
-
-	$nonce = isset( $_POST['kuaieat_publish_nonce'] ) ? sanitize_key( wp_unslash( $_POST['kuaieat_publish_nonce'] ) ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'kuaieat_publish' ) ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '页面过期了，刷新再试' ), 403 );
-		}
-		wp_safe_redirect( home_url( '/' ) );
-		exit;
-	}
-
-	$title = isset( $_POST['title'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['title'] ) ) ) : '';
-	if ( '' === $title ) {
-		if ( $ajax ) {
-			wp_send_json_error( array( 'message' => '先写一句吃了什么' ), 400 );
-		}
-		wp_safe_redirect( home_url( '/' ) );
-		exit;
-	}
-
-	$content   = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
-	$record_id = isset( $_POST['record_id'] ) ? absint( $_POST['record_id'] ) : 0;
-
-	if ( $record_id ) {
-		if ( 'kuaieat_record' !== get_post_type( $record_id ) || ! current_user_can( 'edit_post', $record_id ) ) {
-			if ( $ajax ) {
-				wp_send_json_error( array( 'message' => '没有权限' ), 403 );
-			}
-			wp_die( '没有权限', 403 );
-		}
-
-		$updated = wp_update_post(
-			array(
-				'ID'           => $record_id,
-				'post_title'   => $title,
-				'post_content' => $content,
-			),
-			true
-		);
-
-		if ( is_wp_error( $updated ) ) {
-			if ( $ajax ) {
-				wp_send_json_error( array( 'message' => '没改成，再试一次' ), 500 );
-			}
-			wp_safe_redirect( home_url( '/' ) );
-			exit;
-		}
-
-		$post_id = $record_id;
-	} else {
-		$post_id = wp_insert_post(
-			array(
-				'post_type'    => 'kuaieat_record',
-				'post_status'  => 'publish',
-				'post_title'   => $title,
-				'post_content' => $content,
-				'post_author'  => get_current_user_id(),
-			),
-			true
-		);
-
-		if ( is_wp_error( $post_id ) ) {
-			if ( $ajax ) {
-				wp_send_json_error( array( 'message' => '没记上，再试一次' ), 500 );
-			}
-			wp_safe_redirect( home_url( '/' ) );
-			exit;
-		}
-	}
-
-	$category = isset( $_POST['category'] ) ? absint( $_POST['category'] ) : 0;
-	if ( $category && term_exists( $category, 'category' ) ) {
-		wp_set_post_terms( $post_id, array( $category ), 'category' );
-	} elseif ( $record_id ) {
-		wp_set_post_terms( $post_id, array(), 'category' );
-	}
-
-	$place       = isset( $_POST['place'] ) ? kuaieat_sanitize_place_field( wp_unslash( $_POST['place'] ), 60 ) : '';
-	$place_extra = isset( $_POST['place_extra'] ) ? kuaieat_sanitize_place_field( wp_unslash( $_POST['place_extra'] ), 80 ) : '';
-	if ( '' !== $place ) {
-		update_post_meta( $post_id, '_kuaieat_place', $place );
-	} else {
-		delete_post_meta( $post_id, '_kuaieat_place' );
-	}
-	if ( '' !== $place_extra ) {
-		update_post_meta( $post_id, '_kuaieat_place_extra', $place_extra );
-	} else {
-		delete_post_meta( $post_id, '_kuaieat_place_extra' );
-	}
-
-	$tags = kuaieat_parse_list( isset( $_POST['tags'] ) ? wp_unslash( $_POST['tags'] ) : '' );
-	wp_set_post_tags( $post_id, $tags, false );
-
-	$stamp   = isset( $_POST['stamp'] ) ? sanitize_key( wp_unslash( $_POST['stamp'] ) ) : '';
+	$stamp   = sanitize_key( kuaieat_editor_input( 'stamp' ) );
 	$options = kuaieat_stamp_options();
-	if ( '' !== $stamp && isset( $options[ $stamp ] ) ) {
-		update_post_meta( $post_id, '_kuaieat_stamp', $stamp );
-	} else {
-		delete_post_meta( $post_id, '_kuaieat_stamp' );
-	}
+	$photos  = kuaieat_photos_from_request( kuaieat_editor_input( 'photos' ) );
 
-	$raw    = isset( $_POST['photos'] ) ? wp_unslash( $_POST['photos'] ) : '';
-	$photos = kuaieat_photos_from_request( $raw );
-	if ( $photos ) {
-		update_post_meta( $post_id, '_kuaieat_photos', $photos );
-	} else {
-		delete_post_meta( $post_id, '_kuaieat_photos' );
-	}
-
-	$permalink = get_permalink( $post_id );
-
-	if ( $ajax ) {
-		wp_send_json_success(
-			array(
-				'permalink' => $permalink,
-				'editUrl'   => admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' ),
-			)
-		);
-	}
-
-	wp_safe_redirect( $permalink );
-	exit;
-}
-add_action( 'admin_post_kuaieat_publish', 'kuaieat_handle_publish' );
-
-function kuaieat_handle_get_record() {
-	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( array( 'message' => '没有权限' ), 403 );
-	}
-
-	$nonce = isset( $_POST['nonce'] ) ? sanitize_key( wp_unslash( $_POST['nonce'] ) ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'kuaieat_edit' ) ) {
-		wp_send_json_error( array( 'message' => '页面过期了，刷新再试' ), 403 );
-	}
-
-	$post_id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
-	if ( ! $post_id || 'kuaieat_record' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
-		wp_send_json_error( array( 'message' => '没找到这条记录' ), 404 );
-	}
-
-	$post  = get_post( $post_id );
-	$cats  = wp_get_post_terms( $post_id, 'category', array( 'fields' => 'ids' ) );
-	$tags  = wp_get_post_terms( $post_id, 'post_tag', array( 'fields' => 'names' ) );
-	$stamp = (string) get_post_meta( $post_id, '_kuaieat_stamp', true );
-
-	wp_send_json_success(
-		array(
-			'id'          => (int) $post_id,
-			'title'       => $post->post_title,
-			'content'     => $post->post_content,
-			'category'    => ( ! is_wp_error( $cats ) && $cats ) ? (int) $cats[0] : 0,
-			'place'       => (string) get_post_meta( $post_id, '_kuaieat_place', true ),
-			'place_extra' => (string) get_post_meta( $post_id, '_kuaieat_place_extra', true ),
-			'tags'        => is_wp_error( $tags ) ? array() : $tags,
-			'stamp'       => $stamp,
-			'photos'      => kuaieat_photos( $post_id ),
-			'deleteUrl'   => current_user_can( 'delete_post', $post_id ) ? kuaieat_trash_url( $post_id ) : '',
-		)
+	$data['meta_input'] = array(
+		'_kuaieat_place'       => kuaieat_sanitize_place_field( kuaieat_editor_input( 'place' ), 60 ),
+		'_kuaieat_place_extra' => kuaieat_sanitize_place_field( kuaieat_editor_input( 'place_extra' ), 80 ),
+		'_kuaieat_stamp'       => isset( $options[ $stamp ] ) ? $stamp : '',
+		'_kuaieat_photos'      => $photos,
 	);
+
+	if ( $post ) {
+		$data['ID'] = $id;
+		$result     = wp_update_post( wp_slash( $data ), true );
+	} else {
+		$data['post_type']   = 'kuaieat_record';
+		$data['post_status'] = 'publish';
+		$data['meta_input']  = array_filter( $data['meta_input'], static function ( $value ) {
+			return '' !== $value && array() !== $value;
+		} );
+		$result = wp_insert_post( wp_slash( $data ), true );
+	}
+
+	if ( is_wp_error( $result ) || ! $result ) {
+		wp_send_json_error( array( 'message' => '保存失败，请重试。' ), 500 );
+	}
+
+	wp_send_json_success( array( 'permalink' => get_permalink( $result ) ) );
 }
-add_action( 'wp_ajax_kuaieat_get_record', 'kuaieat_handle_get_record' );
+add_action( 'wp_ajax_kuaieat_publish', 'kuaieat_editor_save' );
+
+function kuaieat_editor_trash() {
+	kuaieat_editor_check_nonce();
+	$id = absint( kuaieat_editor_input( 'id' ) );
+	if ( ! $id ) {
+		wp_send_json_error( array( 'message' => '找不到这条记录。' ), 404 );
+	}
+
+	kuaieat_editor_record( $id, 'delete_post' );
+	if ( ! wp_trash_post( $id ) ) {
+		wp_send_json_error( array( 'message' => '删除失败，请重试。' ), 500 );
+	}
+	wp_send_json_success( array( 'archive' => kuaieat_category_url() ) );
+}
+add_action( 'wp_ajax_kuaieat_trash_record', 'kuaieat_editor_trash' );
