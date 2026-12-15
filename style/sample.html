@@ -13,8 +13,14 @@
 <header class="topbar">
   <div class="container topbar__inner">
     <a class="brand" href="#main"><span class="brand__tape" aria-hidden="true"></span><span class="brand__cn">摸鱼小窝</span><span class="brand__en">moyu.eat</span></a>
-    <nav class="topnav" aria-label="主导航"><ul class="topnav__list"><li><a href="#records">全部记录</a></li></ul></nav>
-    <button class="btn-doodle btn-doodle--sm" type="button" id="editor-open">记一笔</button>
+    <button class="topbar__menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开菜单" data-menu-toggle>
+      <span>菜单</span>
+      <svg class="topbar__menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="topbar__menu" id="site-menu" data-site-menu>
+      <nav class="topnav" aria-label="主导航"><ul class="topnav__list"><li><a href="#records">全部记录</a></li></ul></nav>
+      <button class="btn-doodle btn-doodle--sm topbar__publish" type="button" id="editor-open">记一笔</button>
+    </div>
   </div>
 </header>
 <main id="main" class="site-main">
@@ -87,6 +93,27 @@ function showEditor(title, status) {
 }
 document.querySelector('#editor-open').onclick = () => showEditor('记一笔', '正在打开表单…');
 document.querySelector('#editor-edit').onclick = () => showEditor('编辑记录', '正在读取记录…');
+const menuToggle = document.querySelector('[data-menu-toggle]');
+const siteMenu = document.querySelector('[data-site-menu]');
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  siteMenu.classList.toggle('is-open', open);
+}
+menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+siteMenu.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('click', (event) => {
+  if (menuToggle.getAttribute('aria-expanded') === 'true' &&
+      !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
 </script>
 </body>
 </html>

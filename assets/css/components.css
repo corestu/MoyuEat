@@ -227,8 +227,14 @@ a.kind:hover { box-shadow: 2px 2px 0 var(--color-ink); }
 .resolution-tilt .tags--cloud li .tag:hover { transform: translate(-1px, -2px) rotate(-2deg); }
 
 @media (max-width: 680px) {
-  .note-card { padding: 26px 24px 24px; }
-  .widget { padding: 24px 22px 26px; }
+  .note-card { padding: 30px 24px 28px; }
+  .widget { padding: 28px 24px 30px; }
+  .card-meta { gap: 12px; margin-bottom: 18px; }
+  .card-title { margin-bottom: 22px; }
+  .card-place { margin-bottom: 16px; }
+  .card-tags { margin-bottom: 18px; }
+  .photo-grid { gap: 10px; margin-top: 22px; }
+  .card-foot { gap: 16px; margin-top: 24px; padding-top: 18px; }
 }
 @media (max-width: 420px) {
   .btn-doodle { padding: 11px 18px; font-size: 16px; }

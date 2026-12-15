@@ -12,12 +12,43 @@
   const view = () => document.querySelector('#main[data-kuaieat-view]');
   const navStatus = document.querySelector('[data-kuaieat-nav-status]');
   const dialog = document.querySelector('[data-kuaieat-editor]');
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const siteMenu = document.querySelector('[data-site-menu]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const positions = new Map();
   let navigation;
   let activeEntry = history.state?.kuaieat;
   let entryCount = 0;
   const nextEntry = () => Date.now() + '-' + ++entryCount;
+
+  function setMenuOpen(open) {
+    if (!menuToggle || !siteMenu) return;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    siteMenu.classList.toggle('is-open', open);
+  }
+
+  menuToggle?.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  siteMenu?.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenuOpen(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menuToggle?.getAttribute('aria-expanded') === 'true' &&
+        !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
 
   if (view()) {
     activeEntry = activeEntry || nextEntry();
